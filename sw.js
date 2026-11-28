@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panther-reader-v1';
+const CACHE_NAME = 'panther-reader-v2';
 const ASSETS = [
   './panther-reader.html',
   './manifest.json',
@@ -10,10 +10,27 @@ const ASSETS = [
   'https://cdn.jsdelivr.net/gh/johnfactotum/foliate-js/mobi.js'
 ];
 
+async function cleanResponse(res) {
+  if (!res || !res.redirected) return res;
+  const body = await res.blob();
+  return new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: res.headers
+  });
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+      Promise.allSettled(
+        ASSETS.map(async (url) => {
+          const res = await fetch(url);
+          if (res && res.ok) {
+            await cache.put(url, await cleanResponse(res));
+          }
+        })
+      )
     )
   );
   self.skipWaiting();
@@ -31,15 +48,23 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
+    caches.match(event.request).then(async (cached) => {
+      if (cached) {
+        return cached.redirected ? cleanResponse(cached) : cached;
+      }
+      try {
+        const res = await fetch(event.request);
+        if (!res) return res;
+        const clean = await cleanResponse(res);
+        if (clean.status === 200) {
+          const clone = clean.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
-        return res;
-      }).catch(() => caches.match('./panther-reader.html'));
+        return clean;
+      } catch {
+        const fallback = await caches.match('./panther-reader.html');
+        return fallback && fallback.redirected ? cleanResponse(fallback) : fallback;
+      }
     })
   );
 });
