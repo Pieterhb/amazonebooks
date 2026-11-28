@@ -1320,6 +1320,12 @@ a:hover {
     -webkit-hyphens: auto;
   }
 
+  /* Hero CTA row & buttons on mobile */
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   /* Amazon Author Page Button on mobile */
   #amazon-author-page-btn {
     max-width: 100% !important;
@@ -1332,6 +1338,15 @@ a:hover {
     hyphens: auto;
     -webkit-hyphens: auto;
     justify-content: center;
+  }
+
+  #panther-reader-btn {
+    max-width: 100%;
+    font-size: 0.85rem;
+    padding: calc(0.65rem - 1.5px) 0.9rem;
+    text-align: center;
+    justify-content: center;
+    white-space: normal;
   }
 
   .stats-banner {
@@ -1363,6 +1378,52 @@ a:hover {
   .footer-grid .footer-about {
     grid-column: span 1;
   }
+}
+
+/* Hero CTA row */
+.hero-cta-row {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Free Panther eBook Reader CTA button */
+#panther-reader-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 12px;
+  background: #1F150D;
+  border: 1.5px solid #F59E0B;
+  color: #F5EFE6;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  padding: calc(0.75rem - 1.5px) 1.6rem;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+#panther-reader-btn .panther-cta-icon,
+#panther-reader-btn .panther-cta-arrow {
+  color: #F59E0B;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+#panther-reader-btn:hover {
+  transform: translateY(-3px);
+  background: #281B11;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+}
+#panther-reader-btn:hover .panther-cta-arrow {
+  transform: translateX(4px);
+}
+#panther-reader-btn:active {
+  transform: translateY(0px);
 }
 
 /* Amazon Author Page button hover */
