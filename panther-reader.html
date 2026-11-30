@@ -809,6 +809,7 @@
       cursor: grab;
       user-select: none;
       touch-action: none;
+      transition: opacity 0.3s ease;
     }
     #pdfContainer.dragging {
       cursor: grabbing;
@@ -1910,10 +1911,12 @@
       $('kfxModal').classList.add('open');
     } finally {
       setLoader(false);
-      // Re-centre PDF after loader overlay is removed and layout is settled
+      // Re-centre PDF after loader overlay is removed and layout is settled,
+      // then fade in so the page never appears left-aligned before centering.
       if (state.engine === 'pdf') {
         await waitForLayout();
         resetPdfPanZoom();
+        $('pdfContainer').style.opacity = '1';
       }
     }
   }
@@ -2041,6 +2044,7 @@
   async function openPdf(book) {
     state.engine = 'pdf';
     $('pdfContainer').style.display = 'block';
+    $('pdfContainer').style.opacity = '0';   // hide until centred
     $('reflowSettings').style.display = 'none';
     $('pdfSettings').style.display = 'block';
 
@@ -2103,7 +2107,7 @@
     const layer = $('pdfPanLayer');
     pdfPanZoom.scale = 1;
     if (container && layer) {
-      const cw = container.clientWidth;
+      const cw = container.clientWidth || $('readerStage').clientWidth;
       const lw = layer.offsetWidth;
       pdfPanZoom.x = Math.max(0, (cw - lw) / 2);
       pdfPanZoom.y = 16;
