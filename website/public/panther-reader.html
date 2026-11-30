@@ -1168,10 +1168,10 @@
           <div class="setting-group">
             <div class="setting-label"><span data-i18n="themeLabel">Paper Theme</span></div>
             <div class="theme-swatches">
-              <button class="theme-swatch active" data-theme="dark" style="background:#140F0A; color:#EFE5D5" data-i18n="themeDark">Pulp Dark</button>
+              <button class="theme-swatch" data-theme="dark" style="background:#140F0A; color:#EFE5D5" data-i18n="themeDark">Pulp Dark</button>
               <button class="theme-swatch" data-theme="sepia" style="background:#F4EAD5; color:#2C1E12" data-i18n="themeSepia">Vintage Sepia</button>
               <button class="theme-swatch" data-theme="light" style="background:#FFFFFF; color:#1C1917" data-i18n="themeLight">Daylight</button>
-              <button class="theme-swatch" data-theme="oled" style="background:#000000; color:#D6CEC2" data-i18n="themeOled">Midnight OLED</button>
+              <button class="theme-swatch active" data-theme="oled" style="background:#000000; color:#D6CEC2" data-i18n="themeOled">Midnight OLED</button>
             </div>
           </div>
 
@@ -1219,16 +1219,16 @@
             <div class="setting-group">
               <div class="setting-label"><span data-i18n="pdfViewLabel">PDF Mode</span></div>
               <div class="seg-control">
-                <button class="seg-btn active" data-pdfmode="single" data-i18n="pdfSingle">Single Page</button>
-                <button class="seg-btn" data-pdfmode="scroll" data-i18n="pdfScroll">Continuous</button>
+                <button class="seg-btn" data-pdfmode="single" data-i18n="pdfSingle">Single Page</button>
+                <button class="seg-btn active" data-pdfmode="scroll" data-i18n="pdfScroll">Continuous</button>
               </div>
             </div>
 
             <div class="setting-group">
               <div class="setting-label"><span data-i18n="pdfZoomLabel">Zoom</span><span id="pdfZoomVal">Fit Width</span></div>
               <div class="seg-control" style="margin-bottom:8px">
-                <button class="seg-btn active" data-pdfzoom="fit-width" data-i18n="fitWidth">Fit Width</button>
-                <button class="seg-btn" data-pdfzoom="fit-page" data-i18n="fitPage">Fit Page</button>
+                <button class="seg-btn" data-pdfzoom="fit-width" data-i18n="fitWidth">Fit Width</button>
+                <button class="seg-btn active" data-pdfzoom="fit-page" data-i18n="fitPage">Fit Page</button>
               </div>
               <input id="pdfZoomRange" type="range" min="0.5" max="2.5" step="0.1" value="1.2" />
             </div>
@@ -1456,14 +1456,14 @@
   const state = {
     lang: localStorage.getItem('panther_lang') || 'en',
     settings: JSON.parse(localStorage.getItem('panther_settings') || 'null') || {
-      theme: 'dark',
+      theme: 'oled',
       flow: 'paginated',
       fontFamily: "'Lora', Georgia, serif",
       fontSize: 18,
       lineHeight: 1.65,
       align: 'justify',
-      pdfMode: 'single',
-      pdfZoomMode: 'fit-width',
+      pdfMode: 'scroll',
+      pdfZoomMode: 'fit-page',
       pdfZoom: 1.25
     },
     books: [],
