@@ -1531,15 +1531,29 @@
 
   // Detect language of text — returns 'af', 'en', or null (inconclusive)
   function detectTextLang(text) {
-    if (!text || text.length < 30) return null;
+    if (!text || text.length < 20) return null;
     const lower = text.toLowerCase();
     const words = lower.match(/\b[a-z]{2,}\b/g) || [];
-    if (words.length < 15) return null;
+    if (words.length < 8) return null;
 
-    // Words that are STRONGLY Afrikaans (rarely appear in English)
-    const afSet = new Set(['die','van','het','nie','jy','hy','sy','hulle','maar','ook','oor','dat','toe','met','baie','hul','haar','ons','dit','sal','kan','word','nou','nog','hierdie','want','sou','boek','lees','reeds','deur','aan','was','vir','om','hom','haar','want','hulle','ek','my','jou','ons','hulle','al','so','dan','want','kon','moes','moet','se','tot','of','na','uit','oor','af','op','by','in']);
-    // Words that are STRONGLY English (rarely appear in Afrikaans)
-    const enSet = new Set(['the','and','for','that','this','with','from','they','have','been','their','there','which','would','about','could','should','through','because','his','its','are','were','has','had','will','not','you','your','him','her','they','them','what','when','where','into','these','those','some','more','than','then','than','just','all','one','two','three','four','five','six','seven','eight','nine','ten']);
+    // Words STRONGLY Afrikaans (do not appear as common English words)
+    const afSet = new Set([
+      'die','van','het','nie','jy','hy','sy','hulle','maar','ook','oor','dat','toe',
+      'met','baie','hul','ons','dit','sal','kan','nou','nog','hierdie','want','sou',
+      'deur','aan','vir','om','hom','ek','my','jou','kon','moes','moet','se','tot',
+      'na','uit','af','by','lees','boek','reeds','haar','was'
+    ]);
+    // Words STRONGLY English (do not appear as common Afrikaans words)
+    const enSet = new Set([
+      'the','and','for','that','this','with','from','they','have','been','their',
+      'there','which','would','about','could','should','through','because','his',
+      'its','are','were','has','had','will','not','you','your','him','them',
+      'what','when','where','into','these','those','some','more','than','then',
+      'just','all','one','two','three','four','five','six','seven','eight','nine',
+      'ten','upon','said','very','little','great','man','men','old','new','first',
+      'even','back','good','still','well','way','own','right','too','here','come',
+      'came','how','did','him','she','was','do','so','up','out','if','go'
+    ]);
 
     let afCount = 0, enCount = 0;
     for (const w of words) {
@@ -1547,16 +1561,16 @@
       if (enSet.has(w)) enCount++;
     }
     if (afCount === 0 && enCount === 0) return null;
-    // Need a clear winner with at least 3 matches
-    if (afCount >= 3 && afCount > enCount * 1.3) return 'af';
-    if (enCount >= 3 && enCount > afCount * 1.3) return 'en';
-    // Tie-break: whichever has more
+    // Clear winner — at least 2 matches and 20% more than the other
+    if (afCount >= 2 && afCount > enCount) return 'af';
+    if (enCount >= 2 && enCount > afCount) return 'en';
+    // Single-match tie-break
     if (afCount > enCount) return 'af';
     if (enCount > afCount) return 'en';
     return null;
   }
 
-  // Legacy alias kept in case referenced elsewhere
+  // Legacy alias
   function textLooksAfrikaans(text) { return detectTextLang(text) === 'af'; }
   const setLoader = (open, text) => {
     $('loaderText').textContent = text || t('openingBook');
