@@ -1813,51 +1813,51 @@
         const zip = await JSZip.loadAsync(record.data.slice(0));
         console.log('[LangDetect] ZIP loaded, files:', Object.keys(zip.files).slice(0,10).join(', '));
 
-        // 1. Try dc:language from OPF first
-        try {
-          const containerXml = await zip.file('META-INF/container.xml')?.async('text');
-          if (containerXml) {
-            const opfPath = (containerXml.match(/full-path="([^"]+\.opf)"/i) || [])[1];
-            console.log('[LangDetect] OPF path:', opfPath);
-            if (opfPath) {
-              const opf = await zip.file(opfPath)?.async('text');
-              if (opf) {
-                const m = opf.match(/<dc:language[^>]*>([^<]+)<\/dc:language>/i);
-                console.log('[LangDetect] dc:language tag match:', m ? m[1] : 'NOT FOUND');
-                if (m) {
-                  const l = m[1].toLowerCase().trim();
-                  if (l.startsWith('af')) detected = 'af';
-                  else if (l.startsWith('en')) detected = 'en';
+        // 1. FIRST: scan actual XHTML text — most reliable, metadata is often wrong
+        const allFiles = Object.keys(zip.files);
+        const xhtmlNames = allFiles
+          .filter(n => /\.(xhtml|html|htm)$/i.test(n) && !/toc|nav|cover/i.test(n))
+          .slice(0, 5);
+        console.log('[LangDetect] XHTML files to scan:', xhtmlNames);
+        for (const name of xhtmlNames) {
+          if (detected) break;
+          try {
+            const html = await zip.file(name)?.async('text');
+            if (html) {
+              const plainText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+              const result = detectTextLang(plainText);
+              console.log('[LangDetect] XHTML', name, '→ textLang=', result, 'textLen=', plainText.length);
+              detected = result;
+            }
+          } catch (e) { console.log('[LangDetect] XHTML error:', e.message); }
+        }
+
+        // 2. FALLBACK: only use dc:language from OPF if text scan gave no result
+        if (!detected) {
+          try {
+            const containerXml = await zip.file('META-INF/container.xml')?.async('text');
+            if (containerXml) {
+              const opfPath = (containerXml.match(/full-path="([^"]+\.opf)"/i) || [])[1];
+              console.log('[LangDetect] OPF path:', opfPath);
+              if (opfPath) {
+                const opf = await zip.file(opfPath)?.async('text');
+                if (opf) {
+                  const m = opf.match(/<dc:language[^>]*>([^<]+)<\/dc:language>/i);
+                  console.log('[LangDetect] dc:language tag match:', m ? m[1] : 'NOT FOUND');
+                  if (m) {
+                    const l = m[1].toLowerCase().trim();
+                    if (l.startsWith('af')) detected = 'af';
+                    else if (l.startsWith('en')) detected = 'en';
+                  }
                 }
               }
+            } else {
+              console.log('[LangDetect] No container.xml found');
             }
-          } else {
-            console.log('[LangDetect] No container.xml found');
-          }
-        } catch (e) { console.log('[LangDetect] OPF error:', e.message); }
-
-        console.log('[LangDetect] After OPF check, detected=', detected);
-
-        // 2. Fallback: scan up to 5 XHTML files for text clues
-        if (!detected) {
-          const allFiles = Object.keys(zip.files);
-          const xhtmlNames = allFiles
-            .filter(n => /\.(xhtml|html|htm)$/i.test(n) && !/toc|nav|cover/i.test(n))
-            .slice(0, 5);
-          console.log('[LangDetect] XHTML files to scan:', xhtmlNames);
-          for (const name of xhtmlNames) {
-            if (detected) break;
-            try {
-              const html = await zip.file(name)?.async('text');
-              if (html) {
-                const plainText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-                const result = detectTextLang(plainText);
-                console.log('[LangDetect] XHTML', name, '→ textLang=', result, 'textLen=', plainText.length);
-                detected = result;
-              }
-            } catch (e) { console.log('[LangDetect] XHTML error:', e.message); }
-          }
+          } catch (e) { console.log('[LangDetect] OPF error:', e.message); }
         }
+
+        console.log('[LangDetect] After EPUB scan, detected=', detected);
       } catch (e) { console.log('[LangDetect] ZIP error:', e.message); }
 
     } else if (record.format === 'PDF' && window.pdfjsLib) {
@@ -1865,19 +1865,9 @@
       try {
         const pdf = await pdfjsLib.getDocument({ data: record.data.slice(0) }).promise;
         console.log('[LangDetect] PDF loaded, pages:', pdf.numPages);
-        // 1. Try PDF metadata /Lang
-        try {
-          const info = await pdf.getMetadata();
-          const pdfLang = (
-            (info?.metadata?.get?.('dc:language')) ||
-            info?.info?.Language || ''
-          ).toLowerCase();
-          console.log('[LangDetect] PDF /Lang metadata:', pdfLang || '(none)');
-          if (pdfLang.startsWith('af')) detected = 'af';
-          else if (pdfLang.startsWith('en')) detected = 'en';
-        } catch (e) { console.log('[LangDetect] PDF metadata error:', e.message); }
-
-        if (!detected) {
+        // NOTE: PDF /Lang metadata is often wrong (e.g. tagged af-za for English books)
+        // so we ALWAYS scan actual text content first and ignore metadata entirely.
+        {
           const total = pdf.numPages || 1;
           let bigText = '';
           for (let p = 1; p <= Math.min(total, 8); p++) {
