@@ -832,8 +832,8 @@
     }
     .pdf-page-wrap canvas { display: block; }
     .pdf-theme-sepia .pdf-page-wrap { filter: sepia(0.35) brightness(0.95) contrast(0.96); }
-    .pdf-theme-dark .pdf-page-wrap { filter: invert(0.9) hue-rotate(180deg) contrast(0.95); }
-    .pdf-theme-oled .pdf-page-wrap { filter: invert(1) hue-rotate(180deg) contrast(1.05); }
+    /* dark and oled themes: no color filter — PDF pages render with their natural colors.
+       A dark stage background already provides contrast. Use sepia for a warm tint instead. */
 
     /* PDF.js TextLayer */
     .textLayer {
@@ -1910,6 +1910,11 @@
       $('kfxModal').classList.add('open');
     } finally {
       setLoader(false);
+      // Re-centre PDF after loader overlay is removed and layout is settled
+      if (state.engine === 'pdf') {
+        await waitForLayout();
+        resetPdfPanZoom();
+      }
     }
   }
 
