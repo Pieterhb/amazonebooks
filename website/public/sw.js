@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panther-reader-v2';
+const CACHE_NAME = 'panther-reader-v3';
 const ASSETS = [
   './panther-reader.html',
   './manifest.json',
@@ -47,6 +47,31 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+
+  if (isSameOrigin) {
+    event.respondWith(
+      fetch(event.request)
+        .then(async (res) => {
+          if (!res) return res;
+          const clean = await cleanResponse(res);
+          if (clean.status === 200) {
+            const clone = clean.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return clean;
+        })
+        .catch(async () => {
+          const cached = await caches.match(event.request);
+          if (cached) return cached.redirected ? cleanResponse(cached) : cached;
+          const fallback = await caches.match('./panther-reader.html');
+          return fallback && fallback.redirected ? cleanResponse(fallback) : fallback;
+        })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(async (cached) => {
       if (cached) {
