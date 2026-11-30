@@ -1541,7 +1541,10 @@
       'die','van','het','nie','jy','hy','sy','hulle','maar','ook','oor','dat','toe',
       'met','baie','hul','ons','dit','sal','kan','nou','nog','hierdie','want','sou',
       'deur','aan','vir','om','hom','ek','my','jou','kon','moes','moet','se','tot',
-      'na','uit','af','by','lees','boek','reeds','haar','was'
+      'na','uit','af','by','lees','boek','reeds','haar','niks','iets','alles','altyd',
+      'nooit','miskien','egter','omdat','wanneer','waar','wie','wat','hoe','daar',
+      'hier','weer','elke','ander','sommige','sonder','teen','tussen','onder','voor',
+      'agter','langs','binne','buite'
     ]);
     // Words STRONGLY English (do not appear as common Afrikaans words)
     const enSet = new Set([
@@ -1552,7 +1555,14 @@
       'just','all','one','two','three','four','five','six','seven','eight','nine',
       'ten','upon','said','very','little','great','man','men','old','new','first',
       'even','back','good','still','well','way','own','right','too','here','come',
-      'came','how','did','him','she','was','do','so','up','out','if','go'
+      'came','how','did','she','do','up','out','if','go','he','we','us','our',
+      'her','hers','but','or','an','at','on','no','yes','now','who','whom','whose',
+      'why','while','after','before','between','under','over','above','below','each',
+      'every','other','another','such','only','also','much','many','most','must',
+      'might','shall','cannot','does','doing','done','make','made','take','took',
+      'know','knew','think','thought','see','saw','look','looked','want','wanted',
+      'give','gave','tell','told','find','found','asked','went','going','got','get',
+      'being','am','himself','herself','themselves'
     ]);
 
     let afCount = 0, enCount = 0;
@@ -1561,10 +1571,8 @@
       if (enSet.has(w)) enCount++;
     }
     if (afCount === 0 && enCount === 0) return null;
-    // Clear winner — at least 2 matches and 20% more than the other
     if (afCount >= 2 && afCount > enCount) return 'af';
     if (enCount >= 2 && enCount > afCount) return 'en';
-    // Single-match tie-break
     if (afCount > enCount) return 'af';
     if (enCount > afCount) return 'en';
     return null;
@@ -1780,12 +1788,12 @@
         data: buffer
       };
 
-      await extractQuickMetadata(record);
-
-      // ── Auto language detection ─────────────────────────────────────────
-      // Run in its own try/catch so it NEVER breaks the upload flow
+      // ── Auto language detection — runs FIRST before anything else ────────
+      // Detect from raw buffer before epub.js or pdfjs touches it
       try { await detectAndSwitchLang(record); } catch (_) {}
       // ───────────────────────────────────────────────────────────────────
+
+      await extractQuickMetadata(record);
 
       await dbPut('books', record);
       await refreshLibrary();
@@ -1802,30 +1810,40 @@
       // Read EPUB ZIP directly — most reliable, bypasses epub.js quirks
       try {
         const zip = await JSZip.loadAsync(record.data.slice(0));
-        // 1. Try dc:language from OPF
-        const containerXml = await zip.file('META-INF/container.xml')?.async('text').catch(() => null);
-        if (containerXml) {
-          const opfPath = (containerXml.match(/full-path="([^"]+\.opf)"/i) || [])[1];
-          if (opfPath) {
-            const opf = await zip.file(opfPath)?.async('text').catch(() => null);
-            if (opf) {
-              const m = opf.match(/<dc:language[^>]*>([^<]+)<\/dc:language>/i);
-              if (m) {
-                const l = m[1].toLowerCase().trim();
-                if (l.startsWith('af')) detected = 'af';
-                else if (l.startsWith('en')) detected = 'en';
-              }
-              // 2. Fallback: scan first XHTML body text in ZIP
-              if (!detected) {
-                const xhtmlName = Object.keys(zip.files).find(n =>
-                  /\.(xhtml|html|htm)$/i.test(n) && !/toc|nav|cover/i.test(n)
-                );
-                if (xhtmlName) {
-                  const html = await zip.file(xhtmlName)?.async('text').catch(() => null);
-                  if (html) detected = detectTextLang(html.replace(/<[^>]+>/g, ' '));
+
+        // 1. Try dc:language from OPF first
+        try {
+          const containerXml = await zip.file('META-INF/container.xml')?.async('text');
+          if (containerXml) {
+            const opfPath = (containerXml.match(/full-path="([^"]+\.opf)"/i) || [])[1];
+            if (opfPath) {
+              const opf = await zip.file(opfPath)?.async('text');
+              if (opf) {
+                const m = opf.match(/<dc:language[^>]*>([^<]+)<\/dc:language>/i);
+                if (m) {
+                  const l = m[1].toLowerCase().trim();
+                  if (l.startsWith('af')) detected = 'af';
+                  else if (l.startsWith('en')) detected = 'en';
                 }
               }
             }
+          }
+        } catch (_) {}
+
+        // 2. Fallback: scan up to 5 XHTML files for text clues
+        if (!detected) {
+          const xhtmlNames = Object.keys(zip.files)
+            .filter(n => /\.(xhtml|html|htm)$/i.test(n) && !/toc|nav|cover/i.test(n))
+            .slice(0, 5);
+          for (const name of xhtmlNames) {
+            if (detected) break;
+            try {
+              const html = await zip.file(name)?.async('text');
+              if (html) {
+                const plainText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+                detected = detectTextLang(plainText);
+              }
+            } catch (_) {}
           }
         }
       } catch (_) {}
@@ -1834,27 +1852,47 @@
       try {
         const pdf = await pdfjsLib.getDocument({ data: record.data.slice(0) }).promise;
         // 1. Try PDF metadata /Lang
-        const info = await pdf.getMetadata().catch(() => null);
-        const pdfLang = (
-          (info?.metadata?.get?.('dc:language')) ||
-          info?.info?.Language || ''
-        ).toLowerCase();
-        if (pdfLang.startsWith('af')) detected = 'af';
-        else if (pdfLang.startsWith('en')) detected = 'en';
-        // 2. Scan first 5 pages of text
+        try {
+          const info = await pdf.getMetadata();
+          const pdfLang = (
+            (info?.metadata?.get?.('dc:language')) ||
+            info?.info?.Language || ''
+          ).toLowerCase();
+          if (pdfLang.startsWith('af')) detected = 'af';
+          else if (pdfLang.startsWith('en')) detected = 'en';
+        } catch (_) {}
+        // 2. Scan up to 8 pages of text (skip page 1 which is often a cover image)
         if (!detected) {
           const total = pdf.numPages || 1;
-          for (let p = 1; p <= Math.min(total, 5) && !detected; p++) {
-            const pg = await pdf.getPage(p).catch(() => null);
-            if (!pg) continue;
-            const content = await pg.getTextContent().catch(() => null);
-            if (!content) continue;
-            const text = (content.items || []).map(i => i.str || '').join(' ');
-            detected = detectTextLang(text);
+          // Start from page 1, collect text across multiple pages for better detection
+          let bigText = '';
+          for (let p = 1; p <= Math.min(total, 8); p++) {
+            try {
+              const pg = await pdf.getPage(p);
+              const content = await pg.getTextContent();
+              bigText += ' ' + (content.items || []).map(i => i.str || '').join(' ');
+              if (bigText.length > 500) {
+                detected = detectTextLang(bigText);
+                if (detected) break;
+              }
+            } catch (_) {}
+          }
+          // Last try with everything collected
+          if (!detected && bigText.trim().length > 20) {
+            detected = detectTextLang(bigText);
           }
         }
         pdf.destroy();
       } catch (_) {}
+
+    } else if (['MOBI','AZW3','AZW','PRC'].includes(record.format)) {
+      // For MOBI/AZW3: scan filename hints first, then fall back to any text in record title
+      const nameLower = (record.name || '').toLowerCase();
+      // Try to detect from title text if available
+      if (record.title && record.title.length > 10) {
+        detected = detectTextLang(record.title + ' ' + (record.author || ''));
+      }
+      // If still no result, we can't do much without opening the file (expensive)
     }
 
     // Switch UI if detected language differs from current UI language
