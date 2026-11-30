@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panther-reader-v5';
+const CACHE_NAME = 'panther-reader-v6';
 const ASSETS = [
   './panther-reader.html',
   './manifest.json',

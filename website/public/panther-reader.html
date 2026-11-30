@@ -1804,22 +1804,26 @@
 
   // ── Standalone language detection & UI switch ──────────────────────────
   async function detectAndSwitchLang(record) {
+    console.log('[LangDetect] START format=' + record.format + ' currentLang=' + state.lang + ' file=' + record.name);
     let detected = null;
 
     if (record.format === 'EPUB' && window.JSZip) {
-      // Read EPUB ZIP directly — most reliable, bypasses epub.js quirks
+      console.log('[LangDetect] EPUB path, JSZip available');
       try {
         const zip = await JSZip.loadAsync(record.data.slice(0));
+        console.log('[LangDetect] ZIP loaded, files:', Object.keys(zip.files).slice(0,10).join(', '));
 
         // 1. Try dc:language from OPF first
         try {
           const containerXml = await zip.file('META-INF/container.xml')?.async('text');
           if (containerXml) {
             const opfPath = (containerXml.match(/full-path="([^"]+\.opf)"/i) || [])[1];
+            console.log('[LangDetect] OPF path:', opfPath);
             if (opfPath) {
               const opf = await zip.file(opfPath)?.async('text');
               if (opf) {
                 const m = opf.match(/<dc:language[^>]*>([^<]+)<\/dc:language>/i);
+                console.log('[LangDetect] dc:language tag match:', m ? m[1] : 'NOT FOUND');
                 if (m) {
                   const l = m[1].toLowerCase().trim();
                   if (l.startsWith('af')) detected = 'af';
@@ -1827,30 +1831,40 @@
                 }
               }
             }
+          } else {
+            console.log('[LangDetect] No container.xml found');
           }
-        } catch (_) {}
+        } catch (e) { console.log('[LangDetect] OPF error:', e.message); }
+
+        console.log('[LangDetect] After OPF check, detected=', detected);
 
         // 2. Fallback: scan up to 5 XHTML files for text clues
         if (!detected) {
-          const xhtmlNames = Object.keys(zip.files)
+          const allFiles = Object.keys(zip.files);
+          const xhtmlNames = allFiles
             .filter(n => /\.(xhtml|html|htm)$/i.test(n) && !/toc|nav|cover/i.test(n))
             .slice(0, 5);
+          console.log('[LangDetect] XHTML files to scan:', xhtmlNames);
           for (const name of xhtmlNames) {
             if (detected) break;
             try {
               const html = await zip.file(name)?.async('text');
               if (html) {
                 const plainText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-                detected = detectTextLang(plainText);
+                const result = detectTextLang(plainText);
+                console.log('[LangDetect] XHTML', name, '→ textLang=', result, 'textLen=', plainText.length);
+                detected = result;
               }
-            } catch (_) {}
+            } catch (e) { console.log('[LangDetect] XHTML error:', e.message); }
           }
         }
-      } catch (_) {}
+      } catch (e) { console.log('[LangDetect] ZIP error:', e.message); }
 
     } else if (record.format === 'PDF' && window.pdfjsLib) {
+      console.log('[LangDetect] PDF path');
       try {
         const pdf = await pdfjsLib.getDocument({ data: record.data.slice(0) }).promise;
+        console.log('[LangDetect] PDF loaded, pages:', pdf.numPages);
         // 1. Try PDF metadata /Lang
         try {
           const info = await pdf.getMetadata();
@@ -1858,42 +1872,46 @@
             (info?.metadata?.get?.('dc:language')) ||
             info?.info?.Language || ''
           ).toLowerCase();
+          console.log('[LangDetect] PDF /Lang metadata:', pdfLang || '(none)');
           if (pdfLang.startsWith('af')) detected = 'af';
           else if (pdfLang.startsWith('en')) detected = 'en';
-        } catch (_) {}
-        // 2. Scan up to 8 pages of text (skip page 1 which is often a cover image)
+        } catch (e) { console.log('[LangDetect] PDF metadata error:', e.message); }
+
         if (!detected) {
           const total = pdf.numPages || 1;
-          // Start from page 1, collect text across multiple pages for better detection
           let bigText = '';
           for (let p = 1; p <= Math.min(total, 8); p++) {
             try {
               const pg = await pdf.getPage(p);
               const content = await pg.getTextContent();
-              bigText += ' ' + (content.items || []).map(i => i.str || '').join(' ');
+              const pageText = (content.items || []).map(i => i.str || '').join(' ');
+              bigText += ' ' + pageText;
+              console.log('[LangDetect] PDF page', p, 'textLen=', pageText.length, 'sample:', pageText.substring(0,80));
               if (bigText.length > 500) {
                 detected = detectTextLang(bigText);
+                console.log('[LangDetect] PDF text detection after page', p, '→', detected);
                 if (detected) break;
               }
-            } catch (_) {}
+            } catch (e) { console.log('[LangDetect] PDF page error:', e.message); }
           }
-          // Last try with everything collected
           if (!detected && bigText.trim().length > 20) {
             detected = detectTextLang(bigText);
+            console.log('[LangDetect] PDF final detection →', detected, 'totalTextLen=', bigText.length);
           }
         }
         pdf.destroy();
-      } catch (_) {}
+      } catch (e) { console.log('[LangDetect] PDF error:', e.message); }
 
     } else if (['MOBI','AZW3','AZW','PRC'].includes(record.format)) {
-      // For MOBI/AZW3: scan filename hints first, then fall back to any text in record title
-      const nameLower = (record.name || '').toLowerCase();
-      // Try to detect from title text if available
+      console.log('[LangDetect] MOBI/AZW3 path');
       if (record.title && record.title.length > 10) {
         detected = detectTextLang(record.title + ' ' + (record.author || ''));
       }
-      // If still no result, we can't do much without opening the file (expensive)
+    } else {
+      console.log('[LangDetect] No matching format handler. format=' + record.format + ' JSZip=' + !!window.JSZip + ' pdfjsLib=' + !!window.pdfjsLib);
     }
+
+    console.log('[LangDetect] FINAL detected=' + detected + ' state.lang=' + state.lang + ' willSwitch=' + (detected && detected !== state.lang));
 
     // Switch UI if detected language differs from current UI language
     if (detected && detected !== state.lang) {
