@@ -966,7 +966,14 @@
       transition: all 0.2s;
       z-index: 120;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-undo {
+      margin-left: 10px;
+      color: var(--amber);
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 700;
+    }
 
     .search-result-item {
       padding: 9px 10px;
@@ -1502,6 +1509,44 @@
     clearTimeout(el._timer);
     el._timer = setTimeout(() => el.classList.remove('show'), 2600);
   };
+
+  // Toast with an Undo button — stays for 5 s or until clicked
+  const showLangSwitchToast = (msg, undoLang) => {
+    const el = $('toast');
+    el.innerHTML = `${msg}<span class="toast-undo" id="toastUndoBtn">Undo</span>`;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    const hide = () => { el.classList.remove('show'); el.innerHTML = ''; };
+    el._timer = setTimeout(hide, 5000);
+    const undoBtn = document.getElementById('toastUndoBtn');
+    if (undoBtn) undoBtn.addEventListener('click', () => { clearTimeout(el._timer); hide(); applyLang(undoLang); });
+  };
+
+  // Detect language of an ebook record (returns 'af', 'en', or null = unknown)
+  function detectBookLang(record) {
+    // 1. EPUB: use dc:language metadata (most reliable)
+    if (record._detectedLang) return record._detectedLang;
+    return null; // metadata extraction happens async in extractQuickMetadata
+  }
+
+  // Afrikaans word-frequency scanner — returns true if text looks Afrikaans
+  function textLooksAfrikaans(text) {
+    if (!text || text.length < 50) return false;
+    const lower = text.toLowerCase();
+    const words = lower.match(/\b\w+\b/g) || [];
+    if (words.length < 20) return false;
+    // Strongly Afrikaans words (not common English words)
+    const afWords = new Set(['die','van','het','nie','jy','hy','sy','hulle','maar','ook','oor','dat','toe','met','baie','hul','haar','was','ons','dit','sal','kan','word','nou','nog','al','so','dan','hulle','boek','hierdie','want','sou']);
+    // Strongly English words
+    const enWords = new Set(['the','and','was','for','that','this','with','from','they','have','been','their','there','which','would','about','could','should','through','because']);
+    let afCount = 0, enCount = 0;
+    for (const w of words) {
+      if (afWords.has(w)) afCount++;
+      if (enWords.has(w)) enCount++;
+    }
+    // "die" appears in English too, but Afrikaans will have many more af-specific words
+    return afCount > enCount * 1.5 && afCount >= 5;
+  }
   const setLoader = (open, text) => {
     $('loaderText').textContent = text || t('openingBook');
     $('readerLoader').classList.toggle('open', !!open);
@@ -1711,6 +1756,19 @@
       };
 
       await extractQuickMetadata(record);
+
+      // Auto-switch UI language if book language differs from current UI language
+      const detectedLang = record._detectedLang;
+      if (detectedLang && detectedLang !== state.lang) {
+        const prevLang = state.lang;
+        applyLang(detectedLang);
+        if (detectedLang === 'af') {
+          showLangSwitchToast('🇿🇦 Afrikaans e-boek opgespoor — oorgeskakel na AF', prevLang);
+        } else {
+          showLangSwitchToast('🇬🇧 English ebook detected — switched to EN', prevLang);
+        }
+      }
+
       await dbPut('books', record);
       await refreshLibrary();
       await openBookRecord(record);
@@ -1726,6 +1784,22 @@
         const meta = tmp.package?.metadata;
         if (meta?.title) record.title = meta.title;
         if (meta?.creator) record.author = meta.creator;
+        // Detect language from EPUB dc:language metadata
+        const lang = (meta?.language || '').toLowerCase().trim();
+        if (lang.startsWith('af')) record._detectedLang = 'af';
+        else if (lang.startsWith('en')) record._detectedLang = 'en';
+        // Fallback: scan first spine item text
+        if (!record._detectedLang) {
+          try {
+            const spine = tmp.spine?.items?.[0];
+            if (spine) {
+              const doc = await tmp.load(spine.href);
+              const text = doc?.documentElement?.textContent || '';
+              if (textLooksAfrikaans(text)) record._detectedLang = 'af';
+              else if (text.length > 50) record._detectedLang = 'en';
+            }
+          } catch (_) {}
+        }
         const coverUrl = await tmp.coverUrl();
         if (coverUrl) record.coverDataUrl = await blobUrlToDataUrl(coverUrl);
         tmp.destroy();
@@ -1734,6 +1808,20 @@
         const info = await pdf.getMetadata().catch(() => null);
         if (info?.info?.Title) record.title = info.info.Title;
         if (info?.info?.Author) record.author = info.info.Author;
+        // Detect language from PDF /Lang metadata
+        const pdfLang = (info?.metadata?.get?.('dc:language') || info?.info?.Language || '').toLowerCase();
+        if (pdfLang.startsWith('af')) record._detectedLang = 'af';
+        else if (pdfLang.startsWith('en')) record._detectedLang = 'en';
+        // Fallback: scan first page text
+        if (!record._detectedLang) {
+          try {
+            const page = await pdf.getPage(1);
+            const content = await page.getTextContent();
+            const text = content.items.map(i => i.str).join(' ');
+            if (textLooksAfrikaans(text)) record._detectedLang = 'af';
+            else if (text.length > 50) record._detectedLang = 'en';
+          } catch (_) {}
+        }
         const page = await pdf.getPage(1);
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
         const vp = page.getViewport({ scale: 1.5 });
