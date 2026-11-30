@@ -803,10 +803,25 @@
     #pdfContainer {
       width: 100%;
       height: 100%;
-      overflow: auto;
+      overflow: hidden;
+      position: relative;
       display: none;
-      padding: 20px 16px 40px;
-      text-align: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    #pdfContainer.dragging {
+      cursor: grabbing;
+    }
+    #pdfPanLayer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform;
     }
     .pdf-page-wrap {
       position: relative;
@@ -1080,6 +1095,8 @@
         <button id="toggleTtsBtn" class="topbar-text-btn" title="Read Aloud">Read Aloud</button>
         <button id="toggleSettingsBtn" class="topbar-text-btn" title="Appearance">Appearance</button>
         <button id="toggleFullscreenBtn" class="topbar-text-btn hide-mobile" title="Fullscreen (F)">Fullscreen</button>
+        <button id="zoomInBtn" class="topbar-text-btn" title="Zoom In (+)">Zoom In</button>
+        <button id="zoomOutBtn" class="topbar-text-btn" title="Zoom Out (-)">Zoom Out</button>
         <div class="lang-toggle hide-mobile">
           <button class="lang-btn active" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="af">AF</button>
@@ -2052,22 +2069,77 @@
     return out;
   }
 
+  const pdfPanZoom = {
+    scale: 1,
+    x: 0,
+    y: 0,
+    dragging: false,
+    startX: 0,
+    startY: 0,
+    originX: 0,
+    originY: 0
+  };
+
+  function applyPdfTransform() {
+    const layer = $('pdfPanLayer');
+    if (!layer) return;
+    layer.style.transform = `translate(${pdfPanZoom.x}px, ${pdfPanZoom.y}px) scale(${pdfPanZoom.scale})`;
+  }
+
+  function resetPdfPanZoom() {
+    const container = $('pdfContainer');
+    const layer = $('pdfPanLayer');
+    pdfPanZoom.scale = 1;
+    if (container && layer) {
+      const cw = container.clientWidth;
+      const lw = layer.offsetWidth;
+      pdfPanZoom.x = Math.max(0, (cw - lw) / 2);
+      pdfPanZoom.y = 16;
+    } else {
+      pdfPanZoom.x = 0;
+      pdfPanZoom.y = 0;
+    }
+    applyPdfTransform();
+  }
+
+  function zoomPdfAtPoint(newScale, clientX, clientY) {
+    const container = $('pdfContainer');
+    if (!container) return;
+    const clamped = Math.max(0.15, Math.min(10, newScale));
+    const rect = container.getBoundingClientRect();
+    const mx = clientX !== undefined ? (clientX - rect.left) : (container.clientWidth / 2);
+    const my = clientY !== undefined ? (clientY - rect.top) : (container.clientHeight / 2);
+    const ratio = clamped / pdfPanZoom.scale;
+    pdfPanZoom.x = mx - (mx - pdfPanZoom.x) * ratio;
+    pdfPanZoom.y = my - (my - pdfPanZoom.y) * ratio;
+    pdfPanZoom.scale = clamped;
+    applyPdfTransform();
+  }
+
   async function renderPdfView() {
     const container = $('pdfContainer');
     container.innerHTML = '';
     if (!state.pdfDoc) return;
 
+    const layer = document.createElement('div');
+    layer.id = 'pdfPanLayer';
+    container.appendChild(layer);
+
     if (state.settings.pdfMode === 'scroll') {
       for (let p = 1; p <= state.pdfNumPages; p++) {
         const wrap = await createPdfPageElement(p);
-        container.appendChild(wrap);
+        layer.appendChild(wrap);
       }
-      const target = container.children[state.pdfPage - 1];
-      if (target) target.scrollIntoView();
+      resetPdfPanZoom();
+      const target = layer.children[state.pdfPage - 1];
+      if (target) {
+        pdfPanZoom.y = 16 - target.offsetTop;
+        applyPdfTransform();
+      }
     } else {
       const wrap = await createPdfPageElement(state.pdfPage);
-      container.appendChild(wrap);
-      container.scrollTop = 0;
+      layer.appendChild(wrap);
+      resetPdfPanZoom();
     }
     updatePdfProgress();
   }
@@ -2134,7 +2206,10 @@
     state.pdfPage = Math.max(1, Math.min(state.pdfNumPages, pageNum));
     if (state.settings.pdfMode === 'scroll') {
       const el = $('pdfContainer').querySelector(`[data-page="${state.pdfPage}"]`);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (el) {
+        pdfPanZoom.y = 16 - el.offsetTop * pdfPanZoom.scale;
+        applyPdfTransform();
+      }
       updatePdfProgress();
     } else {
       await renderPdfView();
@@ -2898,9 +2973,68 @@
   });
 
   $('openSearchBtn').addEventListener('click', () => {
-    $('leftDrawer').classList.add('open');
-    document.querySelector('.drawer-tab[data-tab="search"]').click();
-    setTimeout(() => $('bookSearchInput').focus(), 180);
+    const leftDrawer = $('leftDrawer');
+    const searchTab = document.querySelector('.drawer-tab[data-tab="search"]');
+    const isSearchOpen = leftDrawer.classList.contains('open') && searchTab.classList.contains('active');
+    if (isSearchOpen) {
+      leftDrawer.classList.remove('open');
+    } else {
+      $('rightDrawer').classList.remove('open');
+      leftDrawer.classList.add('open');
+      searchTab.click();
+      setTimeout(() => $('bookSearchInput').focus(), 180);
+    }
+  });
+
+  $('zoomInBtn').addEventListener('click', () => {
+    if (state.engine === 'pdf') {
+      zoomPdfAtPoint(pdfPanZoom.scale * 1.2);
+    } else {
+      state.settings.fontSize = Math.min(200, (state.settings.fontSize || 100) + 10);
+      saveSettings();
+      applyReflowSettings();
+    }
+  });
+
+  $('zoomOutBtn').addEventListener('click', () => {
+    if (state.engine === 'pdf') {
+      zoomPdfAtPoint(pdfPanZoom.scale / 1.2);
+    } else {
+      state.settings.fontSize = Math.max(60, (state.settings.fontSize || 100) - 10);
+      saveSettings();
+      applyReflowSettings();
+    }
+  });
+
+  $('pdfContainer').addEventListener('wheel', (e) => {
+    if (state.engine !== 'pdf') return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    zoomPdfAtPoint(pdfPanZoom.scale * factor, e.clientX, e.clientY);
+  }, { passive: false });
+
+  $('pdfContainer').addEventListener('mousedown', (e) => {
+    if (state.engine !== 'pdf' || e.button !== 0) return;
+    e.preventDefault();
+    pdfPanZoom.dragging = true;
+    pdfPanZoom.startX = e.clientX;
+    pdfPanZoom.startY = e.clientY;
+    pdfPanZoom.originX = pdfPanZoom.x;
+    pdfPanZoom.originY = pdfPanZoom.y;
+    $('pdfContainer').classList.add('dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!pdfPanZoom.dragging) return;
+    pdfPanZoom.x = pdfPanZoom.originX + (e.clientX - pdfPanZoom.startX);
+    pdfPanZoom.y = pdfPanZoom.originY + (e.clientY - pdfPanZoom.startY);
+    applyPdfTransform();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!pdfPanZoom.dragging) return;
+    pdfPanZoom.dragging = false;
+    $('pdfContainer').classList.remove('dragging');
   });
 
   $('toggleBookmarkBtn').addEventListener('click', toggleBookmark);
