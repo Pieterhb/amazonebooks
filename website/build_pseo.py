@@ -29,7 +29,7 @@ def escape_html(text):
 def render_sidebar(engine, active_target="home"):
     """Render consistent sidebar navigation."""
     home_link = f'<li class="nav-item-home"><a href="/" class="home-nav-link {"active" if active_target == "home" else ""}">🏠 Home</a></li>'
-    reader_link = '<li class="nav-item-reader"><a href="/panther-reader.html" target="_blank" rel="noopener noreferrer" class="reader-nav-link">🐾 Free eBook Reader</a></li>'
+    reader_link = '<li class="nav-item-reader"><a href="/panther-reader.html" class="reader-nav-link">🐾 Free eBook Reader</a></li>'
     nav_links = [
         f'<li><a href="/books/" class="{"active" if active_target == "books" else ""}">📚 All Books <span class="count">({len(engine.books)})</span></a></li>',
         f'<li><a href="/series/" class="{"active" if active_target == "series" else ""}">📖 Book Series <span class="count">({len(engine.series)})</span></a></li>',
@@ -1580,7 +1580,7 @@ class PSEOBuilder:
             <a href="https://amzn.to/4qiRkFR" target="_blank" rel="noopener noreferrer nofollow" id="amazon-author-page-btn" style="display:inline-flex; align-items:center; gap:0.6rem; background:#FF9900; color:#111; font-weight:700; font-size:0.95rem; letter-spacing:0.01em; padding:0.75rem 1.6rem; border-radius:8px; text-decoration:none; box-shadow:0 2px 8px rgba(255,153,0,0.25);">
               &#128218; Amazon Author Page &#8211; 277 Pulp Fiction Ebooks
             </a>
-            <a href="/panther-reader.html" target="_blank" rel="noopener noreferrer" id="panther-reader-btn">
+            <a href="/panther-reader.html" id="panther-reader-btn">
               <span class="panther-cta-icon" aria-hidden="true">🐾</span>
               <span>Free Panther eBook Reader</span>
               <span class="panther-cta-arrow" aria-hidden="true">&rarr;</span>
