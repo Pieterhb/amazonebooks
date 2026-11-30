@@ -2054,6 +2054,10 @@
     await renderPdfView();
   }
 
+  async function waitForLayout() {
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }
+
   async function convertPdfOutline(pdf, items) {
     const out = [];
     for (const item of items) {
@@ -2124,6 +2128,10 @@
     container.innerHTML = '';
     if (!state.pdfDoc) return;
 
+    // Wait two animation frames so the browser has laid out pdfContainer
+    // and clientWidth/clientHeight return correct values
+    await waitForLayout();
+
     const layer = document.createElement('div');
     layer.id = 'pdfPanLayer';
     container.appendChild(layer);
@@ -2150,8 +2158,8 @@
   async function createPdfPageElement(pageNum) {
     const page = await state.pdfDoc.getPage(pageNum);
     const unscaled = page.getViewport({ scale: 1, rotation: state.pdfRotation });
-    const containerW = Math.max(280, $('pdfContainer').clientWidth - 48);
-    const containerH = Math.max(320, $('pdfContainer').clientHeight - 48);
+    const containerW = Math.max(280, $('pdfContainer').clientWidth || $('readerStage').clientWidth - 48);
+    const containerH = Math.max(320, $('pdfContainer').clientHeight || $('readerStage').clientHeight - 100);
 
     let scale = state.settings.pdfZoom;
     if (state.settings.pdfZoomMode === 'fit-width') {
