@@ -1397,7 +1397,7 @@ a:hover {
   justify-content: center;
   gap: 0.6rem;
   border-radius: 12px;
-  background: #1F150D;
+  background: linear-gradient(90deg, #8b1313 0%, #d42b2b 30%, #b91c1c 70%, #7f1212 100%);
   border: 1.5px solid #F59E0B;
   color: #F5EFE6;
   font-weight: 700;
@@ -1416,8 +1416,8 @@ a:hover {
 }
 #panther-reader-btn:hover {
   transform: translateY(-3px);
-  background: #281B11;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+  background: linear-gradient(90deg, #9b1515 0%, #e03232 30%, #c82121 70%, #8f1414 100%);
+  box-shadow: 0 8px 24px rgba(212, 43, 43, 0.45);
 }
 #panther-reader-btn:hover .panther-cta-arrow {
   transform: translateX(4px);

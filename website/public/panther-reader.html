@@ -482,21 +482,69 @@
       position: relative;
     }
     .reader-topbar {
-      height: 54px;
+      min-height: 54px;
+      height: auto;
       background: var(--bg-sidebar);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0 12px;
+      padding: 6px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
       z-index: 30;
       flex-shrink: 0;
     }
     .reader-left, .reader-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .reader-topbar .btn-icon {
+      background: var(--bg-elevated);
+      color: #FFD043;
+      border: 1.5px solid var(--amber);
+      font-weight: 700;
+    }
+    .reader-topbar .btn-icon:hover {
+      background: #3A2718;
+      color: #FFE169;
+      border-color: #FFD043;
+    }
+    .reader-topbar .btn-icon.active {
+      background: var(--amber);
+      color: #1A1108;
+      border-color: #FFD043;
+    }
+    .topbar-text-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      color: #FFD043;
+      border: 1.5px solid var(--amber);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .topbar-text-btn:hover {
+      background: #3A2718;
+      color: #FFE169;
+      border-color: #FFD043;
+    }
+    .topbar-text-btn.active {
+      background: var(--amber);
+      color: #1A1108;
+      border-color: #FFD043;
+    }
+    .reader-topbar .lang-toggle {
+      border: 1.5px solid var(--amber);
     }
     .reader-book-info {
       display: flex;
@@ -1027,11 +1075,11 @@
       </div>
 
       <div class="reader-right">
-        <button id="openSearchBtn" class="btn-icon" title="Search (Ctrl+F)">🔍</button>
-        <button id="toggleBookmarkBtn" class="btn-icon" title="Bookmark (B)">🔖</button>
-        <button id="toggleTtsBtn" class="btn-icon" title="Read Aloud">🔊</button>
-        <button id="toggleSettingsBtn" class="btn-icon" title="Appearance">Aa</button>
-        <button id="toggleFullscreenBtn" class="btn-icon hide-mobile" title="Fullscreen (F)">⛶</button>
+        <button id="openSearchBtn" class="topbar-text-btn" title="Search (Ctrl+F)">Search</button>
+        <button id="toggleBookmarkBtn" class="topbar-text-btn" title="Bookmark (B)">Bookmark</button>
+        <button id="toggleTtsBtn" class="topbar-text-btn" title="Read Aloud">Read Aloud</button>
+        <button id="toggleSettingsBtn" class="topbar-text-btn" title="Appearance">Appearance</button>
+        <button id="toggleFullscreenBtn" class="topbar-text-btn hide-mobile" title="Fullscreen (F)">Fullscreen</button>
         <div class="lang-toggle hide-mobile">
           <button class="lang-btn active" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="af">AF</button>
