@@ -1782,17 +1782,10 @@
 
       await extractQuickMetadata(record);
 
-      // Auto-switch UI language if book language differs from current UI language
-      const detectedLang = record._detectedLang;
-      if (detectedLang && detectedLang !== state.lang) {
-        const prevLang = state.lang;
-        applyLang(detectedLang);
-        if (detectedLang === 'af') {
-          showLangSwitchToast('🇿🇦 Afrikaans e-boek opgespoor — oorgeskakel na AF', prevLang);
-        } else {
-          showLangSwitchToast('🇬🇧 English ebook detected — switched to EN', prevLang);
-        }
-      }
+      // ── Auto language detection ─────────────────────────────────────────
+      // Run in its own try/catch so it NEVER breaks the upload flow
+      try { await detectAndSwitchLang(record); } catch (_) {}
+      // ───────────────────────────────────────────────────────────────────
 
       await dbPut('books', record);
       await refreshLibrary();
@@ -1800,6 +1793,83 @@
       break;
     }
   }
+
+  // ── Standalone language detection & UI switch ──────────────────────────
+  async function detectAndSwitchLang(record) {
+    let detected = null;
+
+    if (record.format === 'EPUB' && window.JSZip) {
+      // Read EPUB ZIP directly — most reliable, bypasses epub.js quirks
+      try {
+        const zip = await JSZip.loadAsync(record.data.slice(0));
+        // 1. Try dc:language from OPF
+        const containerXml = await zip.file('META-INF/container.xml')?.async('text').catch(() => null);
+        if (containerXml) {
+          const opfPath = (containerXml.match(/full-path="([^"]+\.opf)"/i) || [])[1];
+          if (opfPath) {
+            const opf = await zip.file(opfPath)?.async('text').catch(() => null);
+            if (opf) {
+              const m = opf.match(/<dc:language[^>]*>([^<]+)<\/dc:language>/i);
+              if (m) {
+                const l = m[1].toLowerCase().trim();
+                if (l.startsWith('af')) detected = 'af';
+                else if (l.startsWith('en')) detected = 'en';
+              }
+              // 2. Fallback: scan first XHTML body text in ZIP
+              if (!detected) {
+                const xhtmlName = Object.keys(zip.files).find(n =>
+                  /\.(xhtml|html|htm)$/i.test(n) && !/toc|nav|cover/i.test(n)
+                );
+                if (xhtmlName) {
+                  const html = await zip.file(xhtmlName)?.async('text').catch(() => null);
+                  if (html) detected = detectTextLang(html.replace(/<[^>]+>/g, ' '));
+                }
+              }
+            }
+          }
+        }
+      } catch (_) {}
+
+    } else if (record.format === 'PDF' && window.pdfjsLib) {
+      try {
+        const pdf = await pdfjsLib.getDocument({ data: record.data.slice(0) }).promise;
+        // 1. Try PDF metadata /Lang
+        const info = await pdf.getMetadata().catch(() => null);
+        const pdfLang = (
+          (info?.metadata?.get?.('dc:language')) ||
+          info?.info?.Language || ''
+        ).toLowerCase();
+        if (pdfLang.startsWith('af')) detected = 'af';
+        else if (pdfLang.startsWith('en')) detected = 'en';
+        // 2. Scan first 5 pages of text
+        if (!detected) {
+          const total = pdf.numPages || 1;
+          for (let p = 1; p <= Math.min(total, 5) && !detected; p++) {
+            const pg = await pdf.getPage(p).catch(() => null);
+            if (!pg) continue;
+            const content = await pg.getTextContent().catch(() => null);
+            if (!content) continue;
+            const text = (content.items || []).map(i => i.str || '').join(' ');
+            detected = detectTextLang(text);
+          }
+        }
+        pdf.destroy();
+      } catch (_) {}
+    }
+
+    // Switch UI if detected language differs from current UI language
+    if (detected && detected !== state.lang) {
+      const prevLang = state.lang;
+      applyLang(detected);
+      showLangSwitchToast(
+        detected === 'af'
+          ? '🇿🇦 Afrikaans e-boek opgespoor — oorgeskakel na AF'
+          : '🇬🇧 English ebook detected — switched to EN',
+        prevLang
+      );
+    }
+  }
+  // ───────────────────────────────────────────────────────────────────────
 
   async function extractQuickMetadata(record) {
     try {
