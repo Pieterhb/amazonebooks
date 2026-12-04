@@ -8,6 +8,7 @@ import os
 import shutil
 import json
 import re
+import hashlib
 from datetime import datetime
 
 from site_config import (
@@ -25,6 +26,29 @@ def escape_html(text):
     if not text:
         return ""
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;")
+
+def format_seo_title(base_title, suffix=" | Softcover Books", short_suffix=" | Softcover", max_len=65):
+    """Keep <title> tags concise for SERPs without truncating core title."""
+    candidate = f"{base_title}{suffix}"
+    if len(candidate) <= max_len:
+        return candidate
+    candidate_short = f"{base_title}{short_suffix}"
+    if len(candidate_short) <= max_len:
+        return candidate_short
+    return base_title
+
+def get_iso_language(lang_name):
+    """Map human-readable book language to BCP-47/ISO 639-1 code for Schema.org inLanguage."""
+    l = (lang_name or "English").strip().lower()
+    mapping = {
+        "afrikaans": "af",
+        "english": "en",
+        "french": "fr",
+        "italian": "it",
+        "german": "de",
+        "spanish": "es",
+    }
+    return mapping.get(l, "en")
 
 def render_sidebar(engine, active_target="home"):
     """Render consistent sidebar navigation."""
@@ -172,7 +196,7 @@ def render_book_card(book):
         <h3><a href="/books/{book['slug']}/">{escape_html(book['title'])}</a></h3>
         <p class="author">By <a href="/authors/{book['author_slug']}/">{escape_html(book['author'])}</a></p>
         <div class="book-card-actions">
-          <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer nofollow" class="btn-amazon" aria-label="{escape_html(book['card_btn_label'])} - {escape_html(book['title'])}" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
+          <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn-amazon" aria-label="{escape_html(book['card_btn_label'])} - {escape_html(book['title'])}" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
             {escape_html(book['card_btn_label'])}
           </a>
@@ -349,6 +373,12 @@ class PSEOBuilder:
     def build_book_pages(self):
         """Generate 326 Book Detail Pages (/books/[slug]/index.html)."""
         print(f"Generating {len(self.engine.books)} Book Detail Pages...")
+        # Detect duplicate (title, author) pairs (e.g., Afrikaans & English editions)
+        title_author_counts = {}
+        for b in self.engine.books:
+            key = (b["title"].strip().lower(), b["author"].strip().lower())
+            title_author_counts[key] = title_author_counts.get(key, 0) + 1
+
         for book in self.engine.books:
             url = f"{SITE_URL}/books/{book['slug']}/"
             self.sitemap_urls["books"].append({
@@ -358,13 +388,16 @@ class PSEOBuilder:
                 "priority": "0.9"
             })
 
-            # Meta tags & language detection
-            book_lang = "af" if "afrikaans" in book.get("lang", "").lower() else "en"
+            # Meta tags & duplicate-title disambiguation (page UI/copy is English, so <html lang="en">)
+            is_dup_edition = title_author_counts.get((book["title"].strip().lower(), book["author"].strip().lower()), 0) > 1
+            edition_tag = f" ({book['lang']} Edition)" if is_dup_edition else ""
             if book.get("store_key") == "kobo":
-                title = f"{book['title']} by {book['author']} | Kobo Pulp Ebook"
+                title = format_seo_title(f"{book['title']}{edition_tag} by {book['author']}", " | Kobo Pulp Ebook", " | Kobo Ebook")
             else:
-                title = f"{book['title']} by {book['author']} | Vintage Pulp Ebook"
+                title = format_seo_title(f"{book['title']}{edition_tag} by {book['author']}", " | Vintage Pulp Ebook", " | Softcover")
             meta_desc = book.get("meta_description") or f"Read {book['title']} by {book['author']}. Vintage {book['primary_genre']} pulp fiction ebook. Instant digital download."
+            if is_dup_edition and book["lang"].lower() not in meta_desc.lower():
+                meta_desc = f"{book['lang']} Edition: {meta_desc}"[:155]
             
             # Related books: More from author
             author_books = [b for b in self.engine.books if b['author'] == book['author'] and b['id'] != book['id']][:4]
@@ -465,7 +498,7 @@ class PSEOBuilder:
                   <span>Author: <a href="/authors/{book['author_slug']}/" class="author-link">{escape_html(book['author'])}</a></span>
                   {f'<span>Series: <a href="/series/{book["series_slug"]}/" style="font-weight:700; color:var(--accent-yellow);">{escape_html(book["series"])}</a></span>' if book.get("series") and book["series"] != "Other" else ""}
                   <span>Format: <strong>{book['format']}</strong></span>
-                  <span>⭐ <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer nofollow" class="reviews-link">{book['reviews_label']} &rarr;</a></span>
+                  <span>⭐ <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="reviews-link">{book['reviews_label']} &rarr;</a></span>
                 </div>
 
                 <div class="tags-row">
@@ -506,12 +539,12 @@ class PSEOBuilder:
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Price</span>
-                    <span class="spec-val" style="color:var(--accent-yellow);"><a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer nofollow" style="color:var(--accent-yellow); text-decoration:none;">Check on {book['store_name']} &rarr;</a></span>
+                    <span class="spec-val" style="color:var(--accent-yellow);"><a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" style="color:var(--accent-yellow); text-decoration:none;">Check on {book['store_name']} &rarr;</a></span>
                   </div>
                 </div>
 
                 <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
-                  <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer nofollow" class="btn-amazon btn-amazon-lg" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
+                  <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn-amazon btn-amazon-lg" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
                     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
                     {book['detail_btn_label']}
                   </a>
@@ -550,35 +583,44 @@ class PSEOBuilder:
 
             # JSON-LD Structured Data
             clean_synopsis = strip_markdown(book["synopsis"])
+            book_schema = {
+                "@type": "Book",
+                "@id": f"{url}#book",
+                "mainEntityOfPage": url,
+                "url": url,
+                "sameAs": book["amazon_url"],
+                "name": book["title"],
+                "author": {
+                    "@type": "Person",
+                    "name": book["author"],
+                    "url": f"{SITE_URL}/authors/{book['author_slug']}/"
+                },
+                "image": f"{SITE_URL}{book['img']}",
+                "description": clean_synopsis,
+                "inLanguage": get_iso_language(book["lang"]),
+                "genre": book["primary_genre"],
+                "keywords": ", ".join(book.get("themes", [])[:6]),
+                "bookFormat": "https://schema.org/EBook",
+                "copyrightYear": "1954",
+                "datePublished": "1954",
+                "bookEdition": f"{book.get('digital_edition_year', '2024')} Digital Ebook Edition",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": PUBLISHER_NAME,
+                    "logo": {"@type": "ImageObject", "url": PUBLISHER_LOGO}
+                }
+            }
+            if book.get("series") and book["series"] != "Other":
+                book_schema["isPartOf"] = {
+                    "@type": "BookSeries",
+                    "name": book["series"],
+                    "url": f"{SITE_URL}/series/{book['series_slug']}/"
+                }
+
             json_ld = {
                 "@context": "https://schema.org",
                 "@graph": [
-                    {
-                        "@type": "Book",
-                        "@id": f"{url}#book",
-                        "mainEntityOfPage": url,
-                        "url": url,
-                        "sameAs": book["amazon_url"],
-                        "name": book["title"],
-                        "author": {
-                            "@type": "Person",
-                            "name": book["author"],
-                            "url": f"{SITE_URL}/authors/{book['author_slug']}/"
-                        },
-                        "image": f"{SITE_URL}{book['img']}",
-                        "description": clean_synopsis,
-                        "inLanguage": book["lang"],
-                        "genre": book["primary_genre"],
-                        "bookFormat": "https://schema.org/EBook",
-                        "copyrightYear": "1954",
-                        "datePublished": "1954",
-                        "bookEdition": f"{book.get('digital_edition_year', '2024')} Digital Ebook Edition",
-                        "publisher": {
-                            "@type": "Organization",
-                            "name": PUBLISHER_NAME,
-                            "logo": {"@type": "ImageObject", "url": PUBLISHER_LOGO}
-                        }
-                    },
+                    book_schema,
                     {
                         "@type": "BreadcrumbList",
                         "itemListElement": [
@@ -599,7 +641,7 @@ class PSEOBuilder:
                 active_target="books",
                 og_img=book["img"],
                 engine=self.engine,
-                lang=book_lang
+                lang="en"
             )
             self.write_page(f"books/{book['slug']}/index.html", html)
 
@@ -616,7 +658,7 @@ class PSEOBuilder:
             })
 
             series_lang = "af" if any("afrikaans" in l.lower() for l in series["languages"]) and not any("english" in l.lower() for l in series["languages"]) else "en"
-            title = f"{series['name']} - Complete Pulp Series Reading Order | Softcover Books"
+            title = format_seo_title(f"{series['name']} - Series Reading Order")
             meta_desc = f"Discover all {series['books_count']} books in {series['name']}. Read story synopses, browse cover art, and buy digital editions in chronological order."
 
             breadcrumbs_html = f"""
@@ -702,7 +744,7 @@ class PSEOBuilder:
                 active_target=f"series-{slug}",
                 og_img=series["sample_covers"][0] if series["sample_covers"] else DEFAULT_OG_IMAGE,
                 engine=self.engine,
-                lang=series_lang,
+                lang="en",
                 noindex=False
             )
             self.write_page(f"series/{slug}/index.html", html)
@@ -938,14 +980,16 @@ class PSEOBuilder:
 
         for slug, theme in self.engine.themes.items():
             url = f"{SITE_URL}/themes/{slug}/"
-            self.sitemap_urls["themes"].append({
-                "loc": url,
-                "lastmod": CURRENT_DATE,
-                "changefreq": "monthly",
-                "priority": "0.75"
-            })
+            is_thin_theme = theme["books_count"] <= 2
+            if not is_thin_theme:
+                self.sitemap_urls["themes"].append({
+                    "loc": url,
+                    "lastmod": CURRENT_DATE,
+                    "changefreq": "monthly",
+                    "priority": "0.75"
+                })
 
-            title = f"{theme['title']} | Softcover Books"
+            title = format_seo_title(theme['title'])
             meta_desc = f"Browse vintage {theme['name']} pulp fiction ebooks. Discover {theme['books_count']} exciting retro paperback novels."
 
             breadcrumbs_html = f"""
@@ -1058,7 +1102,7 @@ class PSEOBuilder:
                 active_target="themes",
                 og_img=theme["books"][0]["img"] if theme["books"] else DEFAULT_OG_IMAGE,
                 engine=self.engine,
-                noindex=False
+                noindex=is_thin_theme
             )
             self.write_page(f"themes/{slug}/index.html", html)
 
@@ -1087,7 +1131,7 @@ class PSEOBuilder:
                     "priority": "0.8"
                 })
 
-            title = f"{col['title']} - Curated Pulp Ebooks | Softcover Books"
+            title = format_seo_title(f"{col['title']} - Pulp Ebooks", " | Softcover Books", " | Softcover")
             meta_desc = f"{col['description']} Read top-rated vintage pulp fiction books in digital editions today."
 
             breadcrumbs_html = f"""
@@ -1578,7 +1622,7 @@ class PSEOBuilder:
             <div id="search-dropdown" class="search-dropdown" style="display:none;" aria-expanded="false"></div>
           </form>
           <div class="hero-cta-row">
-            <a href="https://amzn.to/4qiRkFR" target="_blank" rel="noopener noreferrer nofollow" id="amazon-author-page-btn" style="display:inline-flex; align-items:center; gap:0.6rem; background:#FF9900; color:#111; font-weight:700; font-size:0.95rem; letter-spacing:0.01em; padding:0.75rem 1.6rem; border-radius:8px; text-decoration:none; box-shadow:0 2px 8px rgba(255,153,0,0.25);">
+            <a href="https://amzn.to/4qiRkFR" target="_blank" rel="noopener noreferrer sponsored nofollow" id="amazon-author-page-btn" style="display:inline-flex; align-items:center; gap:0.6rem; background:#FF9900; color:#111; font-weight:700; font-size:0.95rem; letter-spacing:0.01em; padding:0.75rem 1.6rem; border-radius:8px; text-decoration:none; box-shadow:0 2px 8px rgba(255,153,0,0.25);">
               &#128218; Amazon Author Page &#8211; 277 Pulp Fiction Ebooks
             </a>
             <a href="/panther-reader.html" id="panther-reader-btn">
@@ -1757,8 +1801,30 @@ class PSEOBuilder:
         self.write_page("public/404.html", html)
 
     def build_sitemaps(self):
-        """Generate Chunked XML Sitemaps (/sitemap.xml index + sub-sitemaps)."""
+        """Generate Chunked XML Sitemaps (/sitemap.xml index + sub-sitemaps) with real content-hash lastmod."""
         print("Generating Chunked XML Sitemaps...")
+
+        cache_path = os.path.join(self.out_dir, ".sitemap_lastmod_cache.json")
+        lastmod_cache = {}
+        if os.path.exists(cache_path):
+            try:
+                with open(cache_path, "r", encoding="utf-8") as f:
+                    lastmod_cache = json.load(f)
+            except Exception:
+                lastmod_cache = {}
+
+        def get_real_lastmod(loc_url):
+            rel = loc_url.replace(SITE_URL, "").strip("/")
+            fp = os.path.join(self.out_dir, "index.html" if not rel else os.path.join(rel, "index.html"))
+            if not os.path.exists(fp):
+                return CURRENT_DATE
+            with open(fp, "rb") as f:
+                content_hash = hashlib.md5(f.read()).hexdigest()
+            cached = lastmod_cache.get(loc_url)
+            if cached and cached.get("hash") == content_hash:
+                return cached["lastmod"]
+            lastmod_cache[loc_url] = {"hash": content_hash, "lastmod": CURRENT_DATE}
+            return CURRENT_DATE
 
         # Sub-sitemaps
         sub_sitemaps = [
@@ -1777,9 +1843,10 @@ class PSEOBuilder:
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             ]
             for u in urls:
+                real_lastmod = get_real_lastmod(u["loc"])
                 xml_lines.append("  <url>")
                 xml_lines.append(f"    <loc>{escape_html(u['loc'])}</loc>")
-                xml_lines.append(f"    <lastmod>{u['lastmod']}</lastmod>")
+                xml_lines.append(f"    <lastmod>{real_lastmod}</lastmod>")
                 xml_lines.append(f"    <changefreq>{u['changefreq']}</changefreq>")
                 xml_lines.append(f"    <priority>{u['priority']}</priority>")
                 xml_lines.append("  </url>")
@@ -1789,6 +1856,9 @@ class PSEOBuilder:
             # Write to both root and public/
             self.write_page(fname, xml_content)
             self.write_page(f"public/{fname}", xml_content)
+
+        with open(cache_path, "w", encoding="utf-8") as f:
+            json.dump(lastmod_cache, f, indent=2)
 
         # Sitemap Index
         index_lines = [

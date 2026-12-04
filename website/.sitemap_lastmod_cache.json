@@ -1,0 +1,2146 @@
+{
+  "https://ebooks.softcoverbooks.co.za/": {
+    "hash": "6c94aefd6048acac4531f64c5a096da4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/": {
+    "hash": "a3002526d7147b9719005bc9965b8730",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/": {
+    "hash": "f486d5c651d0cd539f72ad6cb60b9264",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/": {
+    "hash": "a6460ee37fce9c3eae69f0d93f3e6d61",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/": {
+    "hash": "fdca338c31ff8d41657028550f63f2f5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/": {
+    "hash": "f72898628039549c3804a55d42d3a58e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/": {
+    "hash": "1c5450858b65b50e8e8b3918a3bf7864",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sahara-avontuur-omnibus-3-eboeke/": {
+    "hash": "1b61ad0bb765f9a048e8e2b00c6e70d8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/heks-van-die-sahara/": {
+    "hash": "30a8165899a441ee4bee25e20970f313",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/spore-na-die-dood/": {
+    "hash": "705e36ad17d26602afa7d4329863ae65",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-skarlaken-ruiters/": {
+    "hash": "ea13f91667b0428f40a31fca60220b85",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/wraak-van-die-woestyn/": {
+    "hash": "d959fd5dfaba7e69b85b9c0f3ff3670c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-fort-is-stil/": {
+    "hash": "124180e74723e2ffcac6a974ef7cd93b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/dood-met-sonop/": {
+    "hash": "b4022689b099a676f9e109c4029937ba",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/dreunende-hoewe/": {
+    "hash": "f1a59c3588290573f0d3a62944c3129a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloed-voor-die-son/": {
+    "hash": "87ae797c96d23ce4fd2f05019f0fc469",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-spore-roep/": {
+    "hash": "cb5b707109f5fd2e4bb3c5fa737cec7c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/mademoiselle-julie/": {
+    "hash": "aae13267a96484194bccd7c38da472f4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/wraak-van-die-sabel/": {
+    "hash": "db49975e6429f19ccb0ab2ad1b5cf018",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloedige-robyne/": {
+    "hash": "704d9c78fe1bf02e2843de31e7fb412a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloed-oor-die-duine/": {
+    "hash": "5dd73f4fc46ece16fc90cd837c16c3aa",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/duine-van-die-dood/": {
+    "hash": "866829a7cf37621b8092b2f4c4dce16e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/dreigende-daeraad/": {
+    "hash": "579ca7099be1ef0464bc32b42e1c9ff2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bouvalle-van-die-dood/": {
+    "hash": "341632f995291b9525767c19cef6722b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/gaste-van-die-dood/": {
+    "hash": "3b54e92715f1091efb8561c0555e285f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bitter-die-wraak/": {
+    "hash": "a389d31235dbb262448997039ffb0150",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vlamme-in-die-tempel/": {
+    "hash": "c42f8a91c4b72c555f6b52d17c5325a9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/strik-van-die-dood/": {
+    "hash": "809cdef1d9334af69abaece6011aba00",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-dodelike-sluipers/": {
+    "hash": "26909583a6b01c096d9d17f80893cae4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/nag-van-geweld/": {
+    "hash": "032814c4f1d029062c6c6f1d572aad3d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloed-oor-die-bouvalle/": {
+    "hash": "5c4d9996ebac60a4e2cf81b2f84fb01f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/spelonk-van-verskrikking/": {
+    "hash": "400fe178e0f6f22933588600be4830d2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/skaduwee-van-gister/": {
+    "hash": "29fc678c44217de554abed731c91014a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/storm-oor-dini-salam/": {
+    "hash": "51b2f1098b7131668f98ced8ccbb7a36",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-skatte-van-marabash/": {
+    "hash": "c5a4a5cf115257c5a3b18b6e0324b1a6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/wraak-in-die-woestynvesting/": {
+    "hash": "72257469bb0adbacc39628559ca0d1c6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/stille-dood-oor-die-sahara/": {
+    "hash": "7cf7dcb09eddfdffd617513e526cdf12",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-verraaier-van-dini-salam/": {
+    "hash": "58a4fecfd5f14d66d2b9c7b6c1c3be93",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/graf-in-die-woestyn/": {
+    "hash": "fc3ae4a2de713cf5c058ce19cf3337fb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vlamme-in-die-woestyn/": {
+    "hash": "191c67d0ad1645047533464025b864c7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/noodroep-uit-die-woestyn/": {
+    "hash": "fdf1558c2a39384242d831fbb3c55cf5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/spore-van-verraad/": {
+    "hash": "93837e3f3bcb9af42521185278dba3a3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-raaisel-van-aber-el-mir/": {
+    "hash": "ff9ea4939b87af19bcadff1a312e7f19",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/n-teken-in-die-nag/": {
+    "hash": "9475cb73401362d544d4291b6fe553aa",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-swaard-van-verwoesting/": {
+    "hash": "e789cd2c2c919e6159ed75feae52c542",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vuurpeleton-le-aan/": {
+    "hash": "4b2de6ec178d51f1a14b30a177d8d35b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-bloedbad-van-goras/": {
+    "hash": "72a6a816e5d54fd8d151ccf35f9b3f5f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-geheim-van-fort-laval/": {
+    "hash": "6ef91d21f107387801281e88458c65fe",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sahara-adventure-box-set-3-ebooks/": {
+    "hash": "b372f5619277070a5039e1b0945260fb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/witch-of-the-sahara/": {
+    "hash": "651c3521394c6687d8ef07bc2c3e3d07",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/footsteps-to-death/": {
+    "hash": "3f43a5fd487de6ab9006e3777d26073b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-scarlet-riders/": {
+    "hash": "16b5536684f239972593e970f83b3a00",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/revenge-of-the-desert/": {
+    "hash": "f2d435208946a0c48513846e66bc07c6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-fort-is-silent/": {
+    "hash": "b285c5bb04fd933231e18e33aa69ff93",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/death-at-sunrise/": {
+    "hash": "293a80878d35d303f211b64cd5e9bede",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/thundering-hooves/": {
+    "hash": "ed0ce7b6d5d4e55943021648ba7bea80",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/blood-in-front-of-the-sun/": {
+    "hash": "32d7854751d18f3950ec942a97087b78",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-tracks-are-calling/": {
+    "hash": "edc7a49b0e8eead058a374f18a3b03b4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/mademoiselle-julie-english-2/": {
+    "hash": "89fe924d9ab0c5ac6ef4819c96a55faa",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/revenge-of-the-sabre/": {
+    "hash": "a3dd7b0d0d2038528832a641b12a0921",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/curse-of-the-ruby/": {
+    "hash": "29e43d843be5eb5e55d5951f8ddaa1bd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloodstained-dunes/": {
+    "hash": "5a1a8cb42c33683e24b35f600de00ab0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/dunes-of-desolation/": {
+    "hash": "9a25ed94c0439470f0a1367f64bea48c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloody-sunrise/": {
+    "hash": "b636121d7e86d10b1b464713e3ade8b2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-silent-ruins/": {
+    "hash": "387da307543bbd0b5df67550365f3ae1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/guests-of-death/": {
+    "hash": "e337255d3408a6981d12924ce525032e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vengeance-is-mine/": {
+    "hash": "3ab52a5e11b370eef2b063bd83febeea",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/flames-in-the-temple/": {
+    "hash": "8da039e4c8445bd317d714ccff426492",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/death-in-the-shadows/": {
+    "hash": "70852cd1dfa85381efaae72a3aaf581e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/deathtrap-in-the-desert/": {
+    "hash": "40ad743d272f1676f51e6ff25c95bd94",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/terror-under-the-stars/": {
+    "hash": "e6cf5d40bb1bd3afd911d856a61a0833",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-fallen-walls/": {
+    "hash": "8a85929e9dcaf47dfb9f7a283dbc4e78",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/cave-of-horrors/": {
+    "hash": "1991f77eae84f65755100d9a7d472963",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/echoes-of-the-past/": {
+    "hash": "f764638fa5078e3a3dfda289df40fe56",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/dini-salam-under-siege/": {
+    "hash": "8e91027edd1b0a8686363c37080323e9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-treasures-of-marabash/": {
+    "hash": "a9e635f75c76c46de850c962db7882db",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/fortress-of-fury/": {
+    "hash": "6a53ba75d1649e174ef1ebf45fba5a17",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/death-stalks-the-brave/": {
+    "hash": "c8de15324a5e0c9ae91a8e85eb6e244a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-traitor-of-dini-salam/": {
+    "hash": "af824cc7156bfabad6b59697a2585a06",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/desert-tomb/": {
+    "hash": "57e99fce5996c5444b9a0af27f3d128c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/flames-across-the-sands/": {
+    "hash": "1b945948065679922e55112f7b471021",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/signal-from-the-dunes/": {
+    "hash": "d16787b3a0fa1bfabea302dde3e374bf",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/footprints-of-betrayal/": {
+    "hash": "5dec1266e3fa08f11ec41d1f9c2cad6b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/aber-el-mirs-secret/": {
+    "hash": "5afe11f854fdce08180e81da0ac5a03c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/signal-in-the-dark/": {
+    "hash": "6c3ed02473db1a14b75e179bcd88abeb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sword-of-destruction/": {
+    "hash": "c1c6b7f693ee6eb1997173d73e71093c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/under-a-blazing-sky/": {
+    "hash": "5d36de8d874e13aa225eaf78117067dc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-goras-bloodbath/": {
+    "hash": "c846caa4168f4ad0f10b20943ecfc46c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-secret-of-fort-laval/": {
+    "hash": "ba4cb3a38919b868685bfad49d131f17",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/la-sorciere-du-sahara/": {
+    "hash": "35b856e666456d986eb22ea92975d77d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/la-strega-del-sahara/": {
+    "hash": "110f23c3505bbabce41192ce270cec10",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/hexe-der-sahara/": {
+    "hash": "052131cfb0548637804196214d9f1ce0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/la-bruja-del-sahara/": {
+    "hash": "e94eb601eae4d10fb50f972c731fdd56",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/1-die-buiter-omnibus-3-eboeke/": {
+    "hash": "92e865507bd0903ea2196b6b12028a09",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-buiter/": {
+    "hash": "d8741db2d118b4bfc01d0c6f0f52f9c3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/lank-lewe-die-buiter/": {
+    "hash": "1c103f0302bb00ba9d24287eaa4da499",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-buiter-en-sy-bende/": {
+    "hash": "b80398464e51dda3863710a31ecac157",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/lokval-vir-die-buiter/": {
+    "hash": "afb69c8f2c4f5fa39d2ba3c260bc67cf",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-buiter-ry-snags/": {
+    "hash": "b93b6dba2c69d943369d55e0cf4b4d60",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-buiter-se-geheim/": {
+    "hash": "2423e7ba00c6708727d0000dbf0b79e0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/boodskap-vir-die-buiter/": {
+    "hash": "1c390e959acd6beaaf9ca41ff252a59b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-buiter-hou-wag/": {
+    "hash": "1c9740c218e049cf42b90296216df8d5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-buiter-seevier/": {
+    "hash": "aafdf19510fb228087c805f0eeb41669",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/1-the-masked-robber-box-set-3-ebooks/": {
+    "hash": "e5a93d1f5f34d387891b40b655eacfd7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-masked-robber/": {
+    "hash": "7d358b9a927f2836766cbf6ef1af41cb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/long-live-the-masked-robber/": {
+    "hash": "5f375c4166238bef91f713c55a42bda0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-masked-robber-and-his-gang/": {
+    "hash": "c4a7bec50b523f24e6075d33c89ee4b6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bait-for-the-masked-robber/": {
+    "hash": "2f301c014e208f411cf6e1b41ae3bad5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-masked-robber-rides-in-the-night/": {
+    "hash": "3351ce542a2c88f712ccb8f7c8f9ece9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-masked-robbers-secret/": {
+    "hash": "524d4b231f44e1f292c49dc9e3771563",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/message-for-the-masked-robber/": {
+    "hash": "71e5c740b7c6e8ef5f9e160873821cd3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-masked-robber-keeps-watch/": {
+    "hash": "48f8c553856229d92810ed0976c6e038",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-masked-robber-prevails/": {
+    "hash": "b6630e6db85d29b2b61b24936ec09dc4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/gemaskerde-moordenaars/": {
+    "hash": "73ab252b8cfab48b6d717b3d6ae01f98",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-mensvreters-van-tsawo/": {
+    "hash": "741de197401e22aaac8af22bc2e7ce1a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-bloedboodskap/": {
+    "hash": "49ee5bcdb56c3cd97de1cfcb90c8c558",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/kamerade-van-die-draak/": {
+    "hash": "7fa37334e60b531d394c0cf6d039348d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-kruipende-dood/": {
+    "hash": "344a51e8ac40027a475f8b7fe6b1ffc8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-galg-in-die-oerwoud/": {
+    "hash": "95765a5749abe5277798400f94f9f6a3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/masked-murderers/": {
+    "hash": "88cb14064f3c2156cf6b908ca39d9a70",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-maneaters-of-tsavo/": {
+    "hash": "1c29a1027f09412d5e8af4d73872d5f1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-blood-message/": {
+    "hash": "e06ebcf5bd06ff9b7fb63ddfe372316e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/comrades-of-the-dragon/": {
+    "hash": "ea5c50542f32050aeca5614317893213",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-creeping-death/": {
+    "hash": "cfd011327bc47984ddebb5ebc6efc396",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-gallows-in-the-jungle/": {
+    "hash": "15906e7994852cd5ac3f2e44100f95a4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/oloff-die-seerower-omnibus-3-eboeke/": {
+    "hash": "9ab2146d81889432b5acf6cda55cd831",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-swaardvegter/": {
+    "hash": "ce0609221839e6769a63dff66ce8b9bf",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-seewraak/": {
+    "hash": "6fa5c459853f62a06abafb2c6b13bba5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-skuim-van-die-see/": {
+    "hash": "962578c3ea3942b0107cd6dfa1b19fe4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/kaptein-oloff/": {
+    "hash": "202354ddbb7de0ecef0c13eb2aa0bd51",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-verraaier/": {
+    "hash": "8d8ee8056d707287b91b41c38338bef2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/drie-vreemde-kapers/": {
+    "hash": "d601a6b9aa00e7d935c25116af5aa104",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-losprys/": {
+    "hash": "7b4f96811151f095582b171bbe70a3fc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-valk-in-die-kraaines/": {
+    "hash": "83b0407b9af317137ef4939264c48e45",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-spioen/": {
+    "hash": "f0aecbf8c13085b662d0d9fb482e3a43",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/aasvoels-van-die-see/": {
+    "hash": "84e4daa69cb7e04e8791ffd457a7df4d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-swart-seemeeu/": {
+    "hash": "abeb5cd5d734722df00cad7d4385e7f2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-vloot-van-verwoesting/": {
+    "hash": "934da5125b690faf861815c51a5aebf5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-arm-uit-die-see/": {
+    "hash": "bb2dd0de19f1843ae752e2f126e4043e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-seerower-se-buit/": {
+    "hash": "25ba4862bd63207c1917aa55262ff0b3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-blou-robyn/": {
+    "hash": "5e2cd1a61069b02180794e70d241180d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-spookskip-van-biskaje/": {
+    "hash": "e78b7a080eb147ea2c43128ab66fb824",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-kus-van-barbarye/": {
+    "hash": "82685f83e8959d24597a6679925cff24",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/haaie-van-die-ooste/": {
+    "hash": "37920aa8b2b022435f58e59a22843073",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-skedel/": {
+    "hash": "54542eabe7634a55f723c413917d637a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-verslete-mantel/": {
+    "hash": "1ac032410c35080516d69f6fb2714e9e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/skuilplek-van-die-rowers/": {
+    "hash": "1d723d1ef0a6d4940ce67200c8cdbc4c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-geel-draak/": {
+    "hash": "1df76bf3a5cdbc5fa740f39390b17fae",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/slaaf-van-die-vyand/": {
+    "hash": "2b613a6fa07b15ca61dac55910e24750",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/kapers-op-die-kim/": {
+    "hash": "fd5c98bc49514398bcedc62a2188b612",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/oloff-the-pirate-box-set-3-ebooks/": {
+    "hash": "8b506a4cebb4a2330497b73ecf30cf11",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/master-of-the-sword/": {
+    "hash": "21ce57fd157eae51fd85d15d4945e64b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sea-of-vengeance/": {
+    "hash": "f163c5c0e4dc4eb733a2f1e59bb39b28",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/scum-of-the-seas/": {
+    "hash": "69766f238e6e59e147bc8f5f6d953ced",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/captain-oloff-the-pirate/": {
+    "hash": "aa0ac86c71aa6368749dc7e322086e04",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-traitor/": {
+    "hash": "a8e7d2ec6f49e16b3cb5f55d02a7fb76",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/black-horizon/": {
+    "hash": "6d6e1574b06a42ae0eb3640ec4116780",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-ransom/": {
+    "hash": "528a52cae503a9aa2e972335776aff41",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/falcon-in-the-crows-nest/": {
+    "hash": "4842f8b2c25b26a93ff25b1666436881",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-spy/": {
+    "hash": "1451593c39e160d20db679339edfb78a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sea-vultures/": {
+    "hash": "3f7babbf53cc95ae9661bb39df536cc1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-black-seagull/": {
+    "hash": "fa10b23a2a7245ca1a3a63d85d7e8169",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/ravishing-armada/": {
+    "hash": "29d85fded2f77d04abf7cef14aead1a0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/arm-from-the-deep/": {
+    "hash": "dcd1c60367716e38b4faacbfce5a27f9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-pirates-treasure/": {
+    "hash": "d59d1083142ea8660963275a2874890c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-blue-ruby/": {
+    "hash": "1c820a9f470df7df777c6dbec33ca6fc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/ghost-ship-of-biscay/": {
+    "hash": "bf37194a6a8095eb13d637aa60877726",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-coast-of-barbary/": {
+    "hash": "5b7765b61fafac4b8244ad46eca35033",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/predators-from-the-east/": {
+    "hash": "7f3cf080194258556e4b787686e92718",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-skull/": {
+    "hash": "ca40a06150260b8d87c125df0cacdf5b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-secret-mantle/": {
+    "hash": "a68a2d3fc7db37cb227b3ea9b496bf1f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/stronghold-of-the-pirates/": {
+    "hash": "d9ea351f1dca0366b24c11986c27eb67",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-yellow-dragon/": {
+    "hash": "5297f48785a3ebab4bf10527c2f31cc4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/in-enemy-hands/": {
+    "hash": "30088b56f745d9004d239f950e0d1551",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/black-sails-on-the-horizon/": {
+    "hash": "fea31ac18f83e0562844c23a0c999446",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vlam-van-die-laeveld/": {
+    "hash": "1a92d247a2f1f151a17b2ac096295029",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-poort-van-trane/": {
+    "hash": "f683c4acfbb0fcfe62b08a1a03fb6a80",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vonnis-van-die-berge/": {
+    "hash": "e605b074cc32d2b17cf6854855425119",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/spore-in-die-dou/": {
+    "hash": "711c7fbb41c3758297528e39743386e5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/beminde-verraaier/": {
+    "hash": "161c4625e16717ce483522ac612b7431",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/geen-vergiffenis/": {
+    "hash": "b0e1c5f8e1f7b23d26e82541a34b8f55",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/hoefslae-teen-middernag/": {
+    "hash": "776de05b038e5f918a7626d10659dec0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/ruiters-van-die-dood/": {
+    "hash": "4b5a2c18d0200533f84a6c6d38975a0d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/flame-of-the-lowveld/": {
+    "hash": "5f3c2c93e4f92738de52868df8d8a516",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-alley-of-tears/": {
+    "hash": "f951e6cf9404f42c8a63b3d411461050",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/judgement-of-the-mountains/": {
+    "hash": "791f0e93dc3ff69b4d32e20e3fb83943",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/traces-in-the-dew/": {
+    "hash": "0e9511a946e2e7343c7d300ca45757f7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/beloved-traitor/": {
+    "hash": "51924bcd2a651d661314df494febc8c2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/no-forgiveness/": {
+    "hash": "dfd01deedfe4dc5a21b9be8c27cd93c5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/hoofbeats-at-midnight/": {
+    "hash": "a8d35003ca049e095a528a4851835144",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/riders-of-death/": {
+    "hash": "f39238b666f270d3871bcc10971fbe9b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/1-oerwoudvalk-omnibus-3-eboeke/": {
+    "hash": "3098e7afd0b66c5470699de8d46f0ed3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/goudstad-van-skeba/": {
+    "hash": "5771169b5831313a1cba2e6c329df7a6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-seekat/": {
+    "hash": "f75cd3c1648d931d77fab6d69e49ae73",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/oervallei/": {
+    "hash": "d3748b58b9084cf81d07cec600e4e9b6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/jagters-van-zarsjata/": {
+    "hash": "6d3d9a2be38693d265ddee69601f800e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-luiperdbende/": {
+    "hash": "98f2331188b58c67086ab54c6b9e8afb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/rewolusie-in-die-oerwoud/": {
+    "hash": "f0ada433cd138126033c717fbc1ebf7a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/land-van-die-vampiere/": {
+    "hash": "7cc4ab853e45184637ac120ec9c0ceae",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/jungle-hawk-box-set-3-ebooks/": {
+    "hash": "3214bf1165f3a410e80fbb605cf69843",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/gold-city-of-sheba/": {
+    "hash": "6ad94e82acce81bf88f9586fee4e1ea9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-octopus/": {
+    "hash": "327f32120d62c689b573e9a6de4e2421",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/cavemen-valley/": {
+    "hash": "7d0dc541375fc444902f04c704ff7b31",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/hunters-of-zarsjata/": {
+    "hash": "b805d9168a87394c0e114e76659a8263",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-leopard-gang/": {
+    "hash": "d816cf92cd6bf691f498a055c387eabb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/revolution-in-the-jungle/": {
+    "hash": "e1938236624ddfef2a7cf91dc40219c5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/land-of-the-vampires/": {
+    "hash": "c831f783de766efd893971fff3aafdfb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/nag-van-geen-genade/": {
+    "hash": "33d3db2fedfc5c841318a73e21b261fe",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/aasvoels-van-die-kalahari/": {
+    "hash": "3c14b62a606324d94d105d3c356d0df9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-bloedhonde-blaf/": {
+    "hash": "ee59a122618ea1d3d095e2a2c622222e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/geheim-van-die-sederberg/": {
+    "hash": "b7fd2a08f4f4c41bb1b79d98c0b2d4c2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-skatte-van-monomotapa/": {
+    "hash": "9139dbad0a965506d37cb86380d87695",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/wraak-uit-die-verlede/": {
+    "hash": "32de483c07594fbf419308a63d5982e3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/gees-van-die-toordokter/": {
+    "hash": "f0cb61ec55ca0ff75abc1fb6417a39fb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-waansinnige-besoeker/": {
+    "hash": "be68cee2d6540260f5f83949ca1b1e06",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-slange-van-tumara/": {
+    "hash": "62227ca5ed0aff6694d39b82b0a04dbd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sluipers-in-die-namib/": {
+    "hash": "5c15d8b64e6f96048bc2f21e728b19e2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/slagoffer-van-die-tokkelos/": {
+    "hash": "4b848a38a587f64d79e6f3fa6aa45f29",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-baron-van-die-namib/": {
+    "hash": "09a9f7e3d8954792f8a89c10c1e85bbb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/night-of-no-mercy/": {
+    "hash": "bef8d6c72812a7215e39a0383a9d1426",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vultures-of-the-kalahari/": {
+    "hash": "6248fdc6036f9a1ebff5b64e4008e0fe",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-bloodhounds-bark/": {
+    "hash": "dcdb74febc082d5604e0e612ff47da21",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/secret-of-the-cederberg/": {
+    "hash": "9bcde4777c9c69c3a4b3bb3f07f58547",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-treasures-of-monomotapa/": {
+    "hash": "b836f93527be8ee73dbb01219fc4706d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vengeance-from-the-past/": {
+    "hash": "429e707b46ccf3f04d0ab1a138bb5e50",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/spirit-of-the-witch-doctor/": {
+    "hash": "0ea39d00e99f5ee7460b246df26da49c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-deranged-visitor/": {
+    "hash": "354352e38e5cb612b913f9e54924cb85",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-snakes-of-tumara/": {
+    "hash": "dcf60d16e2c0dc23b9ee1e0c7a8d5bdb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/stalkers-in-the-namib/": {
+    "hash": "5aad3e29bf3d63d31feab7e0c3cf3883",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/victim-of-the-tokkelos/": {
+    "hash": "085d8df1b4e265ad430235ef5845c7f1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-baron-of-the-namib/": {
+    "hash": "6746ddbc91857605a5130f8930db2b59",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloedspore-in-die-sahara/": {
+    "hash": "c4e30747562089e1f175a4e6ca3bc076",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloedhond-in-die-sahara/": {
+    "hash": "e8c06b9f5f88a0d2c27eee20526d0ce3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/skaduwee-oor-die-sahara/": {
+    "hash": "8a012a03c7fc6c2fde23be76deb5ee80",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/wraak-trek-oor-die-sahara/": {
+    "hash": "97a7f82abd0659d358cf32486d198620",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/makkers-van-die-dood/": {
+    "hash": "68a31ddd7a8b4b65cc25b8dba2fe0861",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloedige-robyn/": {
+    "hash": "017078a3d6486356488de94564fd5236",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/gebied-zero/": {
+    "hash": "8d83ead1c7d40c62eee9d08bb142f76d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-muiters/": {
+    "hash": "79140da5bcefe6347551826b57a49de1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/so-donker-die-wraak/": {
+    "hash": "7216edaa2f1de4eb7bae819abed82477",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/so-soet-die-wraak/": {
+    "hash": "64805592b8f659aa843e34d9f0dba615",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/tempel-van-geweld/": {
+    "hash": "d23204e82dfb3c279c228447dcf022db",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/straf-ekspedisie/": {
+    "hash": "ff502a8c8c479eda9833b388d9c6f4e5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/gil-in-die-nag/": {
+    "hash": "2ce7fc2eb663bded053e9aa632bac82b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/blood-trails-in-the-sahara/": {
+    "hash": "14caa3d554668e15aafbce2e2fda036b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloodhound-in-the-sahara/": {
+    "hash": "65d42a30cae2bcf1de68d5a5665dc827",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/shadows-over-the-sahara/": {
+    "hash": "595163cb72aed35bdf3538a7ae094f5f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vengeance-sweeps-the-sahara/": {
+    "hash": "8017e06c7e6dd3bdee04eb8ab34c684e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/companions-of-death/": {
+    "hash": "a39475feacdc5e5cd87a4e4f2e45384f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloody-ruby/": {
+    "hash": "b25547661452298c7545da4671a47512",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/area-zero/": {
+    "hash": "4a424cb91eb5df3d1de2320080833837",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-deserters/": {
+    "hash": "34a63d33293d7bb9a4dc225c8318df86",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/dark-vengeance/": {
+    "hash": "85707e489bb4749532352ab8be831766",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/sweet-revenge/": {
+    "hash": "52aba63ca892e81c9dcc187d8e98915f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/temple-of-violence/": {
+    "hash": "3f99af6b77e38b95605daf91b7df59f9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/penalty-expedition/": {
+    "hash": "823d114bb11cdae748dc8ffef874bc12",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/scream-at-night/": {
+    "hash": "ca4f905858a392c9ae5a988e8ca75f12",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/maagd-van-die-see-omnibus-3-eboeke/": {
+    "hash": "33d76b75eeff43ffbf3c7875651d6acf",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/maagd-van-die-see/": {
+    "hash": "12cf3a260c058a75a81650bb74298599",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/skat-onder-die-palms/": {
+    "hash": "6c4bb951890c114c81d4fe61025f97f9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/robyn-uit-die-paradys/": {
+    "hash": "c0b69992a314f814558da307ef59f50e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/boodskap-uit-die-blou/": {
+    "hash": "3c929a987faddb4a92ab1b07fd13340d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-perel-van-malsia/": {
+    "hash": "6ac2f424bb2c50cf32f4b9a331b138a3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-tier-van-siam/": {
+    "hash": "3fd45344531e635d9c66ada4293f780c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-mal-seerower/": {
+    "hash": "e5dd88e6060058a2238b4d3dcbacc4ef",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/seerowers-vel-die-vonnis/": {
+    "hash": "ff8f7eb27bb3613171b9ae91bd10505b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-geheim-van-die-sluiskerk/": {
+    "hash": "23535305cd13d6be919e64465cc206d8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/red-ruby-box-set-3-ebooks/": {
+    "hash": "551794c304fe08a1b290b92b8d720298",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-red-ruby/": {
+    "hash": "a2c3e4f46e4282e6838de019bb7f46e2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-pirates-treasure-english-2/": {
+    "hash": "aa910da414e1802d369cb5f9574da789",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/emerald-of-the-high-seas/": {
+    "hash": "f214ddaec5dd7ed90140ab055d7b917c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/echoes-from-the-sky/": {
+    "hash": "dce13427c0504904101738e8beb8efbe",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/quest-for-the-pearl-of-malsia/": {
+    "hash": "8a5b5f818c4c1c644120c194e4a3f7b5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-kings-ransom/": {
+    "hash": "3fe61255cdf4d322d13ffdc8f4994387",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/curse-of-the-mad-pirate/": {
+    "hash": "8ba6a85c693c7310a9b0471ad3a0aba3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/pirates-execute-the-verdict/": {
+    "hash": "acbbd92b115cba73243542f4240db016",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/whispers-of-the-sunken-ship/": {
+    "hash": "cfbbeba0ca2f85b63a1cb8ebb7581358",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/tamar-van-die-woud/": {
+    "hash": "ba1bdd6e56905196a04aba07611c9bf8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/tamar-en-die-indringers/": {
+    "hash": "c10038cd8a6f536644fe468287dfbaf5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/tamar-of-the-forest/": {
+    "hash": "a7be6966f5d94d1259055db6e1d06df1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/tamar-and-the-invaders/": {
+    "hash": "3ad9cb2b7767810de80acffba2567c93",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vrees-vannag/": {
+    "hash": "124e7b348d9e5c87780bb0151aad9b6d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloedig-die-donker/": {
+    "hash": "fbbbd2eaaf7919c278393516f13c467f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-dodelike-driehoek/": {
+    "hash": "360e60b90ca09e558dd7bbaa7e34ccac",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-dood-het-vlerke/": {
+    "hash": "fb60b34b4d587ded0678d64e36b1dfea",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/voltrek-die-vonnis-self/": {
+    "hash": "18377963f635fcc452bd97296624dec8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/moord-in-die-myn/": {
+    "hash": "005d00ca26f2a1a21990196402fccbf6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-geheim-in-die-graf/": {
+    "hash": "74837092486da12ab54cbd44669f496f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-dood-kruip-nader/": {
+    "hash": "7c8819fdce93c9337470fbe78e1efea0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/kiem-van-die-dood/": {
+    "hash": "01fa0d9190505609ac704617cfb03aef",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/fear-tonight/": {
+    "hash": "d672fbebbb3f92f477d1e5c775374d5a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bloody-the-darkness/": {
+    "hash": "efbc87dc2a3b55f8e46c62c0e13da9b3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-deadly-triangle/": {
+    "hash": "4ca411d5906042083aa4fa7b3d837be0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/death-has-wings/": {
+    "hash": "a4d7bcc199628d6a4933ac4a022e3ac8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/execute-the-sentence/": {
+    "hash": "cfb90c4ca4300fd36fdf29264a0bfd5f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/murder-in-the-mine/": {
+    "hash": "715e1d9abb60d571c435dce383e65abd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/secret-in-the-grave/": {
+    "hash": "790d2aa6dc370632fbc4ff991ebf78bd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/death-creeps-closer/": {
+    "hash": "2ccc6dc76faab385d56747e1258b22b9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/germ-of-death/": {
+    "hash": "f3d0fd36ab8c9203217d43ea7fa09420",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vuilspel-op-die-vlaktes/": {
+    "hash": "64926aefffdbcac1b6a37b490c3f19ad",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vlamme-in-die-kalahari/": {
+    "hash": "73ab8305c08f0f520012d9992f25ff56",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-rooi-klippies-van-tandberg/": {
+    "hash": "c1c0b0556d2f2d9a9f92382306131357",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vreemde-vrou-in-die-wildernis/": {
+    "hash": "0fe26aecc7ea23bc23c6adc035f3069f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/secrets-on-the-plains/": {
+    "hash": "f8dd48d4d24a6785dd6109f3507e3665",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/flames-in-the-kalahari/": {
+    "hash": "9e672ef2f111d4302dd45a411d504d7a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-red-pebbles-of-tandberg/": {
+    "hash": "e9318fb416b62d5c1427a7c02de39b2c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/strange-woman-in-the-wilderness/": {
+    "hash": "1776efcc3d4d1d315c571fdd01000c3d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/two-western-cowboy-saloon-fights/": {
+    "hash": "f08418ff12bbeff2d0cac845b760ee8f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/steamy-romantic-short-stories/": {
+    "hash": "8c3587135e3f61194b3b93b4ee174a62",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/scary-western-short-stories/": {
+    "hash": "8aca3f265c32ac1ba10e63a69fcf788a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/moord-aan-boord-skip/": {
+    "hash": "98002f386e0266ee455f28551d6ad6a8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/boeie-van-die-dood/": {
+    "hash": "6f8335c22bbe0ba883df0c9acf6cbe7c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/onheil-in-suidwes/": {
+    "hash": "a2ac30d1613c076dd6a8c24ea3b31bb3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-gevleuelde-fortuin/": {
+    "hash": "e4e171dba6b91c67fab8e2411448a23b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-noodlottige-datum/": {
+    "hash": "c13a5454293d3ee45b8652afc6c2937e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-vermiste-meisie/": {
+    "hash": "1067694f01b6ea9d78c2470744ef0ac8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/die-goue-draak/": {
+    "hash": "3a9db59b87a0eef561142ce2a3d236a4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/droster-in-algerie/": {
+    "hash": "fbd3bdeb716a51b4d47049dd375c00c1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-fateful-date/": {
+    "hash": "3fe34897c4c90aa1bca016757b3513ea",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/murder-on-board-ship/": {
+    "hash": "e8da44475acee50deb1931e703deaf4e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/bonds-of-death/": {
+    "hash": "aecea7d5dbb560065b171124680943fe",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/unrest-in-namibia/": {
+    "hash": "899f69f6ddfcde80de8b08af5f5c61c9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-winged-fortune/": {
+    "hash": "7a95b3c40f57a304be55c2cb9cac1c8f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-missing-girl/": {
+    "hash": "51f62d03717607e2af4761c963b23625",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-golden-dragon/": {
+    "hash": "955799954d22f7e331c6cdda6e97d5fd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/deserter-in-algeria/": {
+    "hash": "61566885074b0715386e8a6aba358e70",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/jop-does-not-lie-in-bed-all-day/": {
+    "hash": "a2d46d3fdda15b91900fed5b0f6ece9d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/unforeseen-encounter/": {
+    "hash": "e57cd976337068f2954adec4de0a48cb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/five-sahara-short-stories/": {
+    "hash": "1d4167231f58dca6ac68c93c4ca3e52c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/how-to-fix-46-common-household-problems/": {
+    "hash": "ab12b526cb434a2a7c54222c1f6eb438",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/the-black-forest/": {
+    "hash": "dab5286fbbd4129d2b2fd2ec70cb5e61",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/vyf-sahara-woestyn-kortverhale/": {
+    "hash": "9d070262a7376d1ec5efd70bd56099da",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/books/mooiplaas/": {
+    "hash": "edd768b92a6fbc3e0af08292e243193b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sahara-avontuur-reeks/": {
+    "hash": "96d402862247b070a69936333a4450eb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sahara-adventure-series/": {
+    "hash": "79feb0220de4401665d7b09a3e8f79d0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/serie-aventure-sahara-french/": {
+    "hash": "b6d131a745ed226a43013709a7177c5b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/serie-avventure-sahara-italian/": {
+    "hash": "f5cbd2723d5cb4674d98b0a2c409205d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sahara-abenteuer-reine-german/": {
+    "hash": "30bddbdd56a03d0aacd415385ed52e37",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/serie-aventure-sahara-spanish/": {
+    "hash": "ddd5252487b3f60111e1e99b430f96e6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/die-buiter-reeks/": {
+    "hash": "19ae7c2f589dfb6e758b394f564b4243",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/the-masked-robber-series/": {
+    "hash": "6535e3832f6e08b58a6fd1c743097a54",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/die-swart-luiperd-reeks/": {
+    "hash": "f3e9556447dfb780233480d323e6d92e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/the-black-leopard-series/": {
+    "hash": "065bd38a5a353097207d6e2e8382c9d2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/oloff-die-seerower-reeks/": {
+    "hash": "c83b549459de82a1708f9ac9a14ff516",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/oloff-the-pirate-series/": {
+    "hash": "b7aba1e125c2af314d44663de409626c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/woeste-laeveld-reeks/": {
+    "hash": "517e977b21177a98bfb0208971f19b11",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/untamed-lowveld-series/": {
+    "hash": "b34ec6a7d2880276ef590f292beea401",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/oerwoudvalk-reeks/": {
+    "hash": "777dca32413b81e98dc8f9c41dabb0b3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/jungle-hawk-series/": {
+    "hash": "c066cba33e4ddaffbbc197cb9af367fc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sa-polisie-reeks/": {
+    "hash": "2a70546670a8250148b47344fdc915ef",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sa-police-series/": {
+    "hash": "47e1e31687b557680808b36a89fba2b5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sahara-reeks/": {
+    "hash": "dd156b6781b27d6550525e821698d99a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/sahara-series/": {
+    "hash": "9f323bf7ee54a02272759d48df0b0d31",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/maagd-van-die-see-reeks/": {
+    "hash": "1fd544c4aee18c0d99379be0ec1a524e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/red-ruby-series/": {
+    "hash": "1be4478bf40293798ef0ef04588065ed",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/tamar-reeks/": {
+    "hash": "76698a1bd8c7c5fe6328731d8102d3af",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/tamar-series/": {
+    "hash": "30f42e603eba96b121c4d56bd01d1eb5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/swerwer-speurder-reeks/": {
+    "hash": "a885f669e0a72be6b138718facd0d24e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/wanderer-detective-series/": {
+    "hash": "2d605c2c9314afe3f990805e7dc8b68a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/ryk-schoonraad-reeks/": {
+    "hash": "829fdee76cfe48b35018cdcce943fde2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/ryk-schoonraad-series/": {
+    "hash": "e457935e4f117073920c9a4b9149cac2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/ai-stories/": {
+    "hash": "7ad78647726bc4b8f0d6b516bd5efbc3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/enkel-stories/": {
+    "hash": "da0db972d2a9d70f501d58b51a16f2e3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/single-stories/": {
+    "hash": "5e5bd6e74edb58ea1d56d8df38895537",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/pieter-haasbroek-stories/": {
+    "hash": "399a33fc28396cfc44fdc3273187e9cb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/series/christo-malan-stories/": {
+    "hash": "883ab1c9992c40ad2eabe8a1aaa4b2b5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/francois-alwyn-venter/": {
+    "hash": "36c964565d571a9a5ee95417b9710e7d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/gerrie-radlof/": {
+    "hash": "1f887bcbfc1594ba5ca3588dc0581666",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/braam-le-roux/": {
+    "hash": "0d0ae29fad95b3e2061fc44749028cb0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/andreas-du-plessis/": {
+    "hash": "3d94865142c7abcbc59d13d925374788",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/sandbergh-beyers/": {
+    "hash": "acfe76bca2e40383946e8c15638d7335",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/artificial-intelligence/": {
+    "hash": "c239588f16f036b5bc227a0c32f1fed2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/johan-nel/": {
+    "hash": "17ec635399c103d9de4982293cd691a2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/chris-opperman/": {
+    "hash": "103d59321ce9648b8d144f49aee25dcc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/pieter-haasbroek/": {
+    "hash": "8a9fc0b87e80b948efae316fe5d3dad3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/authors/christo-juan-malan/": {
+    "hash": "a35533d7f999bfb19018783d2493f920",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/desert-adventure-foreign-legion/": {
+    "hash": "bd3aa9f5b8a3636b157c20819c2ec3c7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/pirate-high-seas-swashbuckler/": {
+    "hash": "225f1cf4a62603d1d2b197ec72397810",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/masked-rogue-highwayman/": {
+    "hash": "b1654cbc3d6bc0b58a6cf67c1ccab490",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/jungle-adventure-lost-worlds/": {
+    "hash": "01c5847fe5f297335f3a408d3bbada5e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/hardboiled-detective-noir-crime/": {
+    "hash": "f73485b6d208b5d282770043d7572500",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/safari-bushveld-adventure/": {
+    "hash": "f4a2af61d461970fe186657a7c082289",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/western-romance-pulp-anthologies/": {
+    "hash": "e812b577b79468a18ab6ac59070a54f7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/genres/vintage-pulp-thriller-suspense/": {
+    "hash": "e70df04af240df0e957bd5d2abe7eb2b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/french-foreign-legion/": {
+    "hash": "83bbb6c047b31681c7d9febb6b1b8c17",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/sahara-western-action/": {
+    "hash": "6a5ea9db40891a6e319834ae70d012f7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/sahara-desert-peril/": {
+    "hash": "230de29e4cbf5c839e22239ceabc7918",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/sahara-vultures/": {
+    "hash": "d4dd6572fb7d5c89864cdc3f06a9ff07",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/desert-caravans/": {
+    "hash": "ba49786aeba1d59c8ad4eea38170fbd9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/sahara-sandstorms/": {
+    "hash": "28cadcc3754be22e3dd13d6b0d15b28c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/foreign-legion-garrisons/": {
+    "hash": "287ceb4ee40ded62ca848024ddb811bf",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/desert-fort-sieges/": {
+    "hash": "6fd28a02aee82d98bc7b836a3eacfa3e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/vengeance-honor/": {
+    "hash": "8a43fcfba898428ace3e19ade63b909e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/guerrilla-warfare/": {
+    "hash": "7922d3486cca028bdf2ef22ae8200ddc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/afrikaans-pulp-classics/": {
+    "hash": "0c2e22c724a7c46e09d4a318c6acad51",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/english-translated-classics/": {
+    "hash": "cd73e5ddc668b06e31c3d48140288d27",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/masked-highwaymen/": {
+    "hash": "989389fb8176d1e99adc4abeb2c8b8db",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/cape-frontier-history/": {
+    "hash": "e2f17ec40f18b3b037296114cbb6cc9a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/vigilante-justice/": {
+    "hash": "28892c31e2deddec64b06fc3f353fdcc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/sword-duels/": {
+    "hash": "d07f71ebe12bd91e164fd11d5c2911d2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/midnight-rides/": {
+    "hash": "4d285e5067f4ed3f207831a4a30295f7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/outlaw-rebellion/": {
+    "hash": "6ecc97c07abc5a5267512933b4ec91ee",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/colonial-intrigue/": {
+    "hash": "872d4cbfe063ea709b671f98786252b6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/jungle-lost-cities/": {
+    "hash": "d0e5f2ae27c42dbc66e06e0ce929d505",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/tribal-mysteries/": {
+    "hash": "95307737dc696d832c4f5fc6694bff32",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/masked-jungle-adventurer/": {
+    "hash": "0390762b2f3e7116498f48927a374c77",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/jungle-leopard-companions/": {
+    "hash": "6a865530bc36db52b5288c69c6452b23",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/wilderness-survival/": {
+    "hash": "7cc34e5a7e053418b860ce8fd88967cb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/ancient-curses/": {
+    "hash": "a16a195408cdd67fa4e89c9430db9d48",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/uncharted-africa/": {
+    "hash": "d6f5fb8c57815f99ecf2e1b179c2a3ee",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/prowling-predators/": {
+    "hash": "64695310a960f0c354a29d5fea520c7b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/pirate-galleons/": {
+    "hash": "8ad87ded9ef2537444451ce51b3a9e46",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/hidden-treasure/": {
+    "hash": "d701eb73a79fc60ade46f13fa336c10c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/naval-broadsides/": {
+    "hash": "7defff376c09a49c684cf2c21a856321",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/ghost-ships-maritime-legends/": {
+    "hash": "0702596c324b46b4e3ca72579c074280",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/daring-escapes/": {
+    "hash": "fffc3b926d727d38503141a69147e8a0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/mutiny-at-sea/": {
+    "hash": "cf1be2ef342139a0aee1aa63b8bff79e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/lowveld-westerns/": {
+    "hash": "18327cee1f7adfda6c2e13cfce7b1d29",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/south-african-westerns/": {
+    "hash": "bc0c78a75aaa31b34eeca18b5cb2056f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/safari-expeditions/": {
+    "hash": "7a239d5492081f2bef56deb2dcff7bc2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/bushveld-mystery/": {
+    "hash": "5a1e6eac0d9c0056151db594185b9e3a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/diamonds-ivory/": {
+    "hash": "8927716237ae39faafbe7478f7bf2410",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/remote-outposts/": {
+    "hash": "f48141a829c6c093b02cfaf2ef6cc57b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/untamed-lowveld/": {
+    "hash": "9edafc4b0e3e31ce9fb2fed044374e91",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/private-eye/": {
+    "hash": "9e1a4a9aa75f5b5d5fa02700d897c1e8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/1950s-crime/": {
+    "hash": "ab1a023fcd94e7e0be8cd62589f97e2f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/undercover-cops/": {
+    "hash": "c969acd01b44582628d7127863e78b33",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/wandering-detectives/": {
+    "hash": "9661595953d43f758484e24cf51147d3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/smuggling-rings/": {
+    "hash": "51d873f38e5ea6696d8c6aa82f7e6122",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/revolver-shootouts/": {
+    "hash": "fc057cc70942c9dbfcc98813abc436b1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/cold-war-espionage/": {
+    "hash": "2064cee6183081eb45b103447b6d8a43",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/short-story-collections/": {
+    "hash": "619160f37ebb6d86d968a8e50f2f4719",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/ai-created-fiction/": {
+    "hash": "12e7ccd762fdc0139d287e359e73713c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/vintage-paperbacks/": {
+    "hash": "e08e400bd6bd1651766eeb28814b1275",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/dime-novel-thrills/": {
+    "hash": "0312a034470b6426f9480af3ca73971d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/radio-serial-style/": {
+    "hash": "c66cebc13a9a00273d679df3bab90713",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/fast-paced-action/": {
+    "hash": "a4d1b852461ee059b9c44b33f40ddf21",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/high-stakes-heists/": {
+    "hash": "71489699c9312191f5a0e52ee80990a9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/femme-fatale/": {
+    "hash": "27deac98d75663b11b1e3a06c233b43c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/daring-prison-escapes/": {
+    "hash": "349e0ce90429ab4150469c2d481224f8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/desert-outpost-sieges/": {
+    "hash": "d47a94b7407aa25a0f3e2120d4b921a5",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/lost-civilizations/": {
+    "hash": "c4fd38a7fdba9e010112b2dc16470feb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/vengeance-blood-feuds/": {
+    "hash": "6759f370d57ee02fc31ab2c63953dfe6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/ghost-ships-curses/": {
+    "hash": "1154ac574b73b49247a20b22d71ec4da",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/diamond-smugglers/": {
+    "hash": "4c233988b08984b46d8ebfa13e652755",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/cape-frontier-action/": {
+    "hash": "159a15eb8101925a6acec3acd7385485",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/military-brotherhood/": {
+    "hash": "aa6d734dc8058321a049962dba00b74e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/forbidden-tombs/": {
+    "hash": "4720c319b756d8751fd3da6e9eaf667d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/bounty-hunters/": {
+    "hash": "f502439c7e7a3523c3a4af7d7b7d73f4",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/cederberg-secrets/": {
+    "hash": "789207123d57fc363dd8a8536798e61a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/mutiny-on-the-high-seas/": {
+    "hash": "717fec9a288ee8ef1e407943ddceea1d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/cutlass-combat/": {
+    "hash": "1a7057df37e315431ba91e3a44c544f2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/feral-warriors/": {
+    "hash": "b22c851817cd3f6f37fe96d604b7ea69",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/poacher-hunters/": {
+    "hash": "56b5c3e82ed74d6938ebffd8c1e85617",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/underground-informants/": {
+    "hash": "75a9542f59efc99c02fdb51fc41930b3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/themes/dime-novel-heroes/": {
+    "hash": "6c86c1638602f585f6bb8e5ad2350c1f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-retro-crime-fiction-on-amazon/": {
+    "hash": "18b29cc6e2b18faa207c9ca7c19cc370",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/short-pulp-stories-under-10/": {
+    "hash": "e511bd02dc6240c03565e57329f42492",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/top-10-classic-foreign-legion-novels/": {
+    "hash": "49246ab3fe2e1ce7dabf2808a7b4f6bb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/ultimate-pirate-pulp-adventure-ebooks/": {
+    "hash": "1dbdc22eb534c94ff1e22b240b6241e9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/vintage-african-jungle-adventure-novels/": {
+    "hash": "f916d1f7f924d5ad818dcca11a0f51e2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-hardboiled-detective-ebooks-on-amazon/": {
+    "hash": "ae9dee013c19887f4ac0735207d7ad77",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/top-swashbuckling-rogue-highwayman-stories/": {
+    "hash": "2b5c0f2384f6244906a01f159d531bee",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-1950s-vintage-mystery-novels/": {
+    "hash": "5e6bef0a2a8576d6c97b9b6b8af4d194",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/complete-sahara-adventure-reading-order/": {
+    "hash": "812fe912e301244a3b406a21b2cedc4f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/complete-oloff-the-pirate-series-reading-order/": {
+    "hash": "02b4707ff5d25fabbe0f5427d0ff1f46",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/complete-masked-robber-chronology/": {
+    "hash": "54a0b142d42b1569c3e4da4733ce3973",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/top-20-afrikaans-pulp-fiction-ebooks/": {
+    "hash": "a7ea726ede131c36ca5d13272255243b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/top-20-english-translated-pulp-fiction-masterpieces/": {
+    "hash": "4585c389859aeadae32e78fc06dd203a",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/fast-paced-action-ebooks-for-weekend-reading/": {
+    "hash": "5e8169fd4c42ef8148c8f778c34c9a1b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/pulp-thrillers-for-fans-of-conan-and-tarzan/": {
+    "hash": "026e4b290bcc0774062204569b8646d3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/vintage-espionage-novels-for-fans-of-ian-fleming/": {
+    "hash": "9bd0fefe70d08b6e86fc86307ddb5bf0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/binge-worthy-pulp-fiction-box-sets-and-omnibuses/": {
+    "hash": "9e86b461c0ed8b290225b3285cab1f5e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/must-read-desert-survival-thrillers/": {
+    "hash": "8f8132beb162a44e08914e82f53fd2fd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/underground-noir-crime-paperbacks/": {
+    "hash": "994f8fa2eae667dbd763cdcda7b0bc3b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/classic-maritime-adventure-novels-on-amazon/": {
+    "hash": "305782b58c9cf8d6142e68b36ac41ea7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-french-foreign-legion-ebooks-on-amazon/": {
+    "hash": "cbea6a6c3ac12de1971cbda6cdd2ab65",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-sahara-military-survival-ebooks-on-amazon/": {
+    "hash": "4ad477ae1f675a9b22d72928463ff83b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-high-seas-pirate-action-ebooks-on-amazon/": {
+    "hash": "36be0c07400c31c0ef9f4fbcfc1e78b3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-swashbuckling-buccaneer-ebooks-on-amazon/": {
+    "hash": "226f304c37c830fb69895f356fcc6b20",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-hardboiled-private-detective-ebooks-on-amazon/": {
+    "hash": "7ce009c5d38474d5070756621917a1f7",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-1950s-undercover-crime-ebooks-on-amazon/": {
+    "hash": "8a94c3324ec45ab75a9e3d4318d01131",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-cape-frontier-vigilante-ebooks-on-amazon/": {
+    "hash": "cf575ce4e72a801dcd106178c313e476",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-african-jungle-lost-world-ebooks-on-amazon/": {
+    "hash": "9ba823dc0a20ce0a62e3d729ffb0a1a8",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-wilderness-bushveld-safari-ebooks-on-amazon/": {
+    "hash": "89260a7d68041e8cd4b6ec99dc0a6dd6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-pulp-short-story-anthologies-ebooks-on-amazon/": {
+    "hash": "3db1e9edefa740911c67cfec958c1813",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-francois-alwyn-venter-adventure-ebooks-on-amazon/": {
+    "hash": "be256ad348ea49b691fcc6622817875d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-gerrie-radlof-swashbuckler-ebooks-on-amazon/": {
+    "hash": "fb09e0a469f5af07d86cb54bd27850c0",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-braam-le-roux-jungle-hero-ebooks-on-amazon/": {
+    "hash": "5ab7b1e710d6284a35ff389ea83bb77e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-sandbergh-beyers-military-ebooks-on-amazon/": {
+    "hash": "d71724a66d39f679e087baff1de6c170",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-andreas-du-plessis-noir-detective-ebooks-on-amazon/": {
+    "hash": "573f3489f59f26fb96f8b833eda8fedc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-die-buiter-masked-robber-ebooks-on-amazon/": {
+    "hash": "5a79bbade6c4ce5e947f43d2dcaf92e3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-oloff-the-pirate-high-seas-ebooks-on-amazon/": {
+    "hash": "e01ea423dd28a7a466a75a5efd9d33e3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-the-black-leopard-african-ebooks-on-amazon/": {
+    "hash": "33cb722ae11799d36ff6fa4e8fdc9151",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-wanderer-detective-sleuth-ebooks-on-amazon/": {
+    "hash": "35e3e39e7841dc33f4e57f6a7a3d45cc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-sa-police-hardboiled-crime-ebooks-on-amazon/": {
+    "hash": "1718746399be9656e9a235ac212c8b7c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-red-ruby-maritime-adventure-ebooks-on-amazon/": {
+    "hash": "f327931c08a1a13bda30d39639c76129",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-jungle-hawk-frontier-western-ebooks-on-amazon/": {
+    "hash": "d9a2dbb546af94a343441371716cc28f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-untamed-lowveld-safari-mystery-ebooks-on-amazon/": {
+    "hash": "4a6a7b91bb2786f6418c043cdaba5841",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-ryk-schoonraad-private-eye-ebooks-on-amazon/": {
+    "hash": "f6ac91efe4571fc3d4844fbc1025a3ee",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-afrikaans-vintage-ebooks-ebooks-on-amazon/": {
+    "hash": "069893f845c9accbebfdea165df44dae",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-english-translated-pulp-classics-ebooks-on-amazon/": {
+    "hash": "51c92a1deae1c7841300c6ea58640358",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-desert-outpost-sieges-ebooks-on-amazon/": {
+    "hash": "6a0b19766dc5ad410aac5c7509ecbfbd",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-galleon-cannon-battles-ebooks-on-amazon/": {
+    "hash": "e4410458ae2a5da18658b0d92c697c14",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-midnight-sword-duels-ebooks-on-amazon/": {
+    "hash": "2369c6522ed5522d9deec85d23498550",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-underworld-smuggling-rings-ebooks-on-amazon/": {
+    "hash": "f04eb91f234373a1963ebd718aa02dec",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-diamond-syndicate-thrillers-ebooks-on-amazon/": {
+    "hash": "9ac6490b934fd86d5f99899419e64424",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-lost-civilizations-in-africa-ebooks-on-amazon/": {
+    "hash": "5c3adc0cea4fa2a7b5f1011fc225289f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-revolver-shootout-action-ebooks-on-amazon/": {
+    "hash": "704e49117b2708d5db32384512b37f7d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-vintage-pulp-box-sets-ebooks-on-amazon/": {
+    "hash": "4ddaeb64346695b6a94dd1c520ee761c",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-classic-dime-novel-ebooks-ebooks-on-amazon/": {
+    "hash": "fede4cc8b2c18521a9f5fc2c5f9f0a0d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-fast-paced-pulp-mysteries-ebooks-on-amazon/": {
+    "hash": "416b59b3274efbf93c36fc905e1f5cf1",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-treasure-hunting-pulp-stories-ebooks-on-amazon/": {
+    "hash": "03c123eb3b6becf482d7f2d7f55ced3e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-escape-evasion-military-thrillers-ebooks-on-amazon/": {
+    "hash": "f083b4ccdaa7355dbbc9fca5dc25f2bb",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-mens-adventure-vintage-paperbacks-ebooks-on-amazon/": {
+    "hash": "fab157867ee6511b7c6cc8bd7d60be67",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-pulp-fiction-novellas-ebooks-on-amazon/": {
+    "hash": "3ec661693c4fb6902e4beea2c278ca13",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-cold-war-spy-thrillers-ebooks-on-amazon/": {
+    "hash": "bbc741f0f9ebef580f1558ffaf7723b3",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-vintage-crime-paperbacks-ebooks-on-amazon/": {
+    "hash": "a9ea1b3d366b65c28a81d1d638bbaa6b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-desert-caravan-romances-ebooks-on-amazon/": {
+    "hash": "64c5c3ea26e9b8abcdd774018c00750f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-high-seas-mutiny-novels-ebooks-on-amazon/": {
+    "hash": "2ea17cbeec6247d2b0273a144da1d490",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-feral-hero-jungle-sagas-ebooks-on-amazon/": {
+    "hash": "fc79598ac0781a2f2ecc87b7db3aead6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-cape-colony-historical-swashbucklers-ebooks-on-amazon/": {
+    "hash": "876b131fb3e66ceb9e64eab6a8d199ca",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-masked-jungle-adventurer-sagas-ebooks-on-amazon/": {
+    "hash": "0453db636168245b47bd88dfe48f811e",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-bushveld-diamond-caches-ebooks-on-amazon/": {
+    "hash": "f9a1c79dd9e4392fcabb1fcc222a891d",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-western-romance-horror-pulp-ebooks-on-amazon/": {
+    "hash": "57de6c5408379436fe37639f3cf749fc",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-pulp-fiction-masterpieces-ebooks-on-amazon/": {
+    "hash": "b1ee40311572229462b9cb9983de8f09",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-skeleton-coast-survival-novels-ebooks-on-amazon/": {
+    "hash": "b66275087f16934b1d65e28ac0067a2f",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-sahara-desert-espionage-ebooks-on-amazon/": {
+    "hash": "f231f0ee443554e0a170b2da3e2f3d1b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-daring-prison-break-pulp-stories-ebooks-on-amazon/": {
+    "hash": "a56aa08919fd6b9d037b909dd07821a9",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-classic-highwayman-romances-ebooks-on-amazon/": {
+    "hash": "77030cd0dc53bad0b0c33edeafb871e6",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-bounty-hunter-drifter-pulp-ebooks-on-amazon/": {
+    "hash": "69b984f4ee8505d50fd8a989026e5c3b",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-ancient-relic-quest-ebooks-ebooks-on-amazon/": {
+    "hash": "d4e3118703358d0eb7c4123f59cfc6d2",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-undercover-police-infiltration-ebooks-on-amazon/": {
+    "hash": "4a8ef91a05430f09580ec67dd44e2967",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-vintage-maritime-ghost-ship-tales-ebooks-on-amazon/": {
+    "hash": "f9d5162f114fbf72ee47830ef53c6283",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-radio-drama-style-cliffhangers-ebooks-on-amazon/": {
+    "hash": "b8f0a9b01a76caebdc71ad12cb6b6638",
+    "lastmod": "2026-12-04"
+  },
+  "https://ebooks.softcoverbooks.co.za/collections/best-golden-age-paperback-thrillers-ebooks-on-amazon/": {
+    "hash": "4011f415b81de77179b7e35091b1f82b",
+    "lastmod": "2026-12-04"
+  }
+}

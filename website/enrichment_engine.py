@@ -191,22 +191,79 @@ def analyze_title_semantics(title, series, genre, author, lang):
         if re.search(pattern, title_lower):
             matched_themes.append((hook, conflict_p1, narrative_p2, literary_p3))
     
-    # Fallback if no regex matched
+    # Fallback if no regex matched — deterministically varied per book/genre/author
     if not matched_themes:
-        hook = f"A thrilling standalone adventure in the saga of {title_clean}"
-        conflict_p1 = (
-            f"Set against the vibrant backdrop of {genre.lower()}, the narrative thrusts our protagonist "
-            f"into an unexpected crisis where razor-sharp reflexes and moral courage become the sole defense against mounting danger."
-        )
-        narrative_p2 = (
-            "Facing overwhelming odds and a rapidly closing window of opportunity, the hero must navigate "
-            "unforgiving terrain, deceptive alliances, and armed adversaries determined to eliminate all resistance. "
-            "Every chapter escalates the suspense, delivering unrelenting momentum from the opening scene to the climax."
-        )
-        literary_p3 = (
-            "Crafted in the finest traditions of mid-century paperback pulp, this novel offers unforgettable characters, "
-            "relentless cliffhangers, and pure escapist excitement."
-        )
+        seed = sum(ord(c) * (i + 1) for i, c in enumerate(f"{title_clean}|{author}|{genre}|{series}"))
+        auth_ctx = AUTHOR_CONTEXT.get(author, DEFAULT_AUTHOR_CONTEXT)
+        genre_lower = genre.lower()
+        series_ref = f"the {series}" if series and series != "Other" else f"classic {genre_lower}"
+
+        hooks = [
+            f"A high-stakes {genre_lower} confrontation in {title_clean}",
+            f"Unforgiving danger and heroic resolve in {title_clean}",
+            f"A pulse-pounding chapter of {series_ref} featuring {title_clean}",
+            f"Secrets, betrayal, and survival in {title_clean}",
+            f"An edge-of-your-seat {genre_lower} pursuit in {title_clean}",
+        ]
+        conflicts = [
+            (
+                f"Anchored in {genre_lower}, *{title_clean}* thrusts {auth_ctx['hero_archetype']} "
+                f"into an escalating crisis where split-second instincts and grit are the only defense."
+            ),
+            (
+                f"Against a volatile {genre_lower} backdrop, {author} places the protagonist in the crosshairs "
+                f"of ruthless rivals, forcing a desperate gamble for survival and honor."
+            ),
+            (
+                f"Within the world of {series_ref}, *{title_clean}* opens with an urgent threat that tests "
+                f"every ounce of courage, cunning, and loyalty the hero possesses."
+            ),
+            (
+                f"Blending classic {genre_lower} tension with relentless pacing, *{title_clean}* follows "
+                f"a perilous mission where one misstep means certain defeat."
+            ),
+        ]
+        narratives = [
+            (
+                f"As opposition closes in across hostile {genre_lower} territory, {author} builds relentless momentum "
+                f"through shifting alliances, narrow escapes, and sharp tactical confrontations."
+            ),
+            (
+                f"From clandestine meetings to sudden ambushes, the stakes in *{title_clean}* climb with each chapter, "
+                f"challenging the hero to outmaneuver an adversary who controls the terrain."
+            ),
+            (
+                f"Driven by brisk mid-century dialogue and vivid frontier atmosphere, the plot weaves unexpected reversals "
+                f"into a taut race against time."
+            ),
+            (
+                f"Every clue uncovered in *{title_clean}* deepens the intrigue, culminating in a decisive showdown "
+                f"worthy of {auth_ctx['era']}."
+            ),
+        ]
+        literaries = [
+            (
+                f"A standout entry in {series_ref}, *{title_clean}* exemplifies why {author} remains a cornerstone "
+                f"of vintage paperback adventure."
+            ),
+            (
+                f"Written with the crisp velocity of {auth_ctx['era']}, this {lang} edition preserves the unmistakable "
+                f"voice and escapist energy of {author}."
+            ),
+            (
+                f"For collectors of {genre_lower} and fans of {author}, *{title_clean}* delivers brisk, "
+                f"unfiltered storytelling from first page to last."
+            ),
+            (
+                f"Balancing atmospheric detail with non-stop action, *{title_clean}* captures the enduring appeal "
+                f"of classic {genre_lower} fiction."
+            ),
+        ]
+
+        hook = hooks[seed % len(hooks)]
+        conflict_p1 = conflicts[(seed // 3) % len(conflicts)]
+        narrative_p2 = narratives[(seed // 7) % len(narratives)]
+        literary_p3 = literaries[(seed // 11) % len(literaries)]
         matched_themes.append((hook, conflict_p1, narrative_p2, literary_p3))
         
     primary_theme = matched_themes[0]
