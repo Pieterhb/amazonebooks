@@ -1928,6 +1928,14 @@ Sitemap: {SITE_URL}/sitemap.xml
             ("/collections/cheap-fast-paced-pulp-mysteries-ebooks-under-10-on-amazon/", "/collections/best-fast-paced-pulp-mysteries-ebooks-on-amazon/"),
             ("/collections/cheap-treasure-hunting-pulp-stories-ebooks-under-5-on-amazon/", "/collections/best-treasure-hunting-pulp-stories-ebooks-on-amazon/"),
             ("/collections/cheap-treasure-hunting-pulp-stories-ebooks-under-10-on-amazon/", "/collections/best-treasure-hunting-pulp-stories-ebooks-on-amazon/"),
+            ("/collections/cheap-cape-frontier-vigilante-ebooks-under-5-on-amazon/", "/collections/best-cape-frontier-vigilante-ebooks-on-amazon/"),
+            ("/collections/must-read-a-p-du-plessis-noir-detective-thrillers-for-kindle/", "/collections/best-andreas-du-plessis-noir-detective-ebooks-on-amazon/"),
+            ("/collections/ultimate-guide-to-pulp-fiction-novellas-for-kindle-novels/", "/collections/best-pulp-fiction-novellas-ebooks-on-amazon/"),
+            ("/collections/must-read-treasure-hunting-pulp-stories-thrillers-for-kindle/", "/collections/best-treasure-hunting-pulp-stories-ebooks-on-amazon/"),
+            ("/collections/must-read-retro-sci-fi-space-opera-thrillers-for-kindle/", "/collections/best-pulp-fiction-masterpieces-ebooks-on-amazon/"),
+            ("/collections/top-10-a-p-du-plessis-noir-detective-pulp-fiction-classics/", "/collections/best-andreas-du-plessis-noir-detective-ebooks-on-amazon/"),
+            ("/collections/action-packed-a-p-du-plessis-noir-detective-stories-for-fast-reading/", "/collections/best-andreas-du-plessis-noir-detective-ebooks-on-amazon/"),
+            ("/collections/action-packed-pulp-fiction-novellas-for-kindle-stories-for-fast-reading/", "/collections/best-pulp-fiction-novellas-ebooks-on-amazon/"),
             ("/collections/best-underworld-smuggling-rings-ebooks-on-amazon-kindle/", "/collections/best-underworld-smuggling-rings-ebooks-on-amazon/"),
         ]
         redirects.extend(orphaned_collections)
