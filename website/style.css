@@ -205,9 +205,9 @@ a:hover {
   width: var(--sidebar-width);
   background: rgba(18, 12, 6, 0.97);
   border-right: 1px solid var(--border-strong);
-  height: 100vh;
+  height: calc(100vh - var(--banner-height, 44px));
   position: fixed;
-  top: 0;
+  top: var(--banner-height, 44px);
   left: 0;
   overflow-y: auto;
   z-index: 100;
