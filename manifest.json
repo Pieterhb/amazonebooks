@@ -5,7 +5,7 @@
   "start_url": "./panther-reader.html",
   "display": "standalone",
   "background_color": "#120D08",
-  "theme_color": "#F59E0B",
+  "theme_color": "#7A1713",
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23120D08'/%3E%3Crect x='10' y='10' width='172' height='172' rx='28' fill='none' stroke='%23F59E0B' stroke-width='8'/%3E%3Ctext x='96' y='124' font-size='96' text-anchor='middle'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E",
