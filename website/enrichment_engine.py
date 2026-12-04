@@ -297,8 +297,37 @@ def generate_rich_book_synopsis(title, author, series, genre, lang, num, store_k
 
     # Language and Retailer Note
     if "afrikaans" in lang.lower():
-        lang_note = "written in authentic, evocative Afrikaans capturing the rich idiom and colloquial flair of the era"
-    elif "english" in lang.lower():
+        seed = sum(ord(c) * (i + 1) for i, c in enumerate(f"{title}|{author}|{genre}|{series}"))
+        store_cta_af = "Amazon Kindle" if store_key == "amazon" else store_key.capitalize()
+        series_ref_af = f"Boek #{num_str} in die gewilde {series}" if (num_str and series and series != "Other") else (
+            f"'n belangrike deel van {series}" if (series and series != "Other") else "'n selfstandige klassieke Afrikaanse pulp-avontuur"
+        )
+        openers_af = [
+            f"**{title}** deur {author} dompel lesers in 'n meesterlike mengsel van spanning, aksie en ou-skool Afrikaanse storievertelling.",
+            f"Met **{title}** lewer {author} 'n meesleurende avontuur vol gevaar, intrige en vinnige wendings.",
+            f"**{title}** deur {author} neem lesers op 'n asemrowende tog waar moed en vernuf die enigste uitweg is.",
+            f"In **{title}** skep {author} 'n spanningsvolle wêreld waar elke besluit tussen lewe en dood kan kies.",
+        ]
+        middles_af = [
+            f"As {series_ref_af} bou die verhaal vinnig op namate vyande nader kom en verborge motiewe aan die lig kom.",
+            f"Die spanningslyn styg met elke hoofstuk soos die hoofkarakter deur gevaarlike terrein en skelm sameswerings navigeer.",
+            f"Van onverwagte hinderlae tot geheime bondgenote: {author} hou die pas blitsvinnig tot by die ontknoping.",
+            f"In hierdie hoofstuk van die saga word lojaliteit, deursettingsvermoë en waagmoed tot die uiterste beproef.",
+        ]
+        closings_af = [
+            f"Hierdie uitgawe is versorg en gedigitaliseer uit skaars middel-20ste-eeuse Afrikaanse sagtebandboeke en is onmiddellik beskikbaar op {store_cta_af} vir e-lesers, tablette en slimfone.",
+            f"Met outentieke Afrikaanse dialoog en tydlose avontuurgees is hierdie digitale e-boek nou maklik leesbaar op {store_cta_af}.",
+            f"Ideaal vir liefhebbers van klassieke Afrikaanse ontspanningslektuur — onmiddellik beskikbaar as digitale uitgawe op {store_cta_af}.",
+        ]
+        p1 = f"{openers_af[seed % len(openers_af)]} {middles_af[(seed // 3) % len(middles_af)]}"
+        p2 = (
+            f"Of jy nou 'n nuwe leser is of 'n versamelaar van {author} se werk, *{title}* staan sterk op sy eie "
+            f"terwyl dit die ryk wêreld van {series if series and series != 'Other' else 'klassieke Afrikaanse pulpfiksie'} verder uitbou."
+        )
+        p3 = closings_af[(seed // 7) % len(closings_af)]
+        return f"{p1}\n\n{p2}\n\n{p3}"
+
+    if "english" in lang.lower():
         lang_note = "translated into crisp, dynamic English that preserves the raw storytelling momentum of the original"
     else:
         lang_note = f"presented in an engaging {lang} digital edition for international pulp enthusiasts"
@@ -339,6 +368,29 @@ def generate_story_highlights(title, author, series, genre, lang, num):
     
     # Setting determination
     genre_lower = genre.lower()
+    if "afrikaans" in (lang or "").lower():
+        series_text_af = f"Boek #{num_str} in {series}" if num_str and series else (series if series and series != "Other" else "Selfstandige Afrikaanse Roman")
+        if "desert" in genre_lower or "sahara" in title.lower():
+            setting_af = "Noord-Afrikaanse Sahara-woestyn, verafgeleë Vreemdelegioen-buiteposte en sonverskroeide duine."
+        elif "pirate" in genre_lower or "see" in title.lower() or "ocean" in title.lower():
+            setting_af = "Die oop see, seerower-eilande, geheime baaie en stormgeteisterde seilskepe."
+        elif "masked" in genre_lower or "buiter" in title.lower():
+            setting_af = "18de-eeuse Kaapkolonie, ruwe bergpasse en kersverligte grensplase."
+        elif "detective" in genre_lower or "noir" in genre_lower or "polisie" in title.lower():
+            setting_af = "1950's stedelike Suid-Afrika, speurkantore, smokkelsindikate en gevaarlike stadsstrate."
+        elif "jungle" in genre_lower or "luiperd" in title.lower():
+            setting_af = "Onverkende Afrika-oerwoude, vergete tempelruïnes en digte wildernis."
+        elif "safari" in genre_lower or "lowveld" in genre_lower or "laeveld" in title.lower():
+            setting_af = "Die ongetemde Laeveld, bosveld-grensplase en wilde dierepaaie."
+        else:
+            setting_af = "Klassieke middel-20ste-eeuse Afrikaanse avontuur- en spanningsagtergrond."
+        return [
+            {"icon": "⚔️", "label": "Kernkonflik", "text": f"Hoë-risiko spanning en waagmoed in {title}."},
+            {"icon": "🗺️", "label": "Atmosferiese Agtergrond", "text": setting_af},
+            {"icon": "⚡", "label": "Tempo & Vertelstyl", "text": "Vinnige wendings, skerp dialoog en meesleurende aksie vir 'n lekker 2–4 uur leeservaring."},
+            {"icon": "📖", "label": "Reeks-kontinuïteit", "text": series_text_af},
+        ]
+
     if "desert" in genre_lower or "sahara" in title.lower():
         setting = "North African Sahara Desert, remote Foreign Legion garrison outposts, and sun-baked dune expanses."
     elif "pirate" in genre_lower or "see" in title.lower() or "ocean" in title.lower():
@@ -378,8 +430,13 @@ def generate_story_highlights(title, author, series, genre, lang, num):
     ]
     return highlights
 
-def generate_preservation_note(author, title, digital_edition_year="2024"):
+def generate_preservation_note(author, title, digital_edition_year="2024", lang="English"):
     """Generate an authoritative archival preservation statement."""
+    if "afrikaans" in (lang or "").lower():
+        return (
+            f"**Argiefbewaring:** *{title}* deur {author} is deur Softcover Books digitaal gerestoureer en bewaar "
+            f"uit skaars middel-20ste-eeuse Afrikaanse sagtebandboeke sodat hierdie klassieke verhale blywend vir moderne lesers toeganklik bly."
+        )
     auth_ctx = AUTHOR_CONTEXT.get(author, DEFAULT_AUTHOR_CONTEXT)
     return (
         f"**Archival Digital Preservation:** *{title}* has been digitally remastered and preserved by Softcover Books "
@@ -391,6 +448,13 @@ def generate_unique_meta_description(title, author, series, num, genre, lang):
     """Generate a high-CTR, strictly under 155 characters meta description."""
     num_str = f" #{num}" if num and str(num) not in ("", "None", "999") else ""
     series_str = f" ({series}{num_str})" if series and series != "Other" else ""
+    if "afrikaans" in (lang or "").lower():
+        meta = f"Lees {title} deur {author}{series_str}. Klassieke Afrikaanse avontuur- en spanningsboek. Onmiddellike digitale aflaai."
+        if len(meta) > 155:
+            meta = f"Lees {title} deur {author}{series_str}. Afrikaanse e-boek. Onmiddellike digitale aflaai."
+        if len(meta) > 155:
+            meta = f"Lees {title} deur {author}. Afrikaanse e-boek. Onmiddellike aflaai."
+        return meta
     lang_str = f" in {lang}" if lang and lang != "English" else ""
     
     # Generate concise, punchy description

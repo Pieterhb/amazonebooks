@@ -212,7 +212,7 @@ class PulpDataEngine:
             primary_genre, subgenres, themes = self.classify_book(title_display, b["series"], author, b["lang"])
             synopsis = generate_rich_book_synopsis(title_display, author, b["series"], primary_genre, b["lang"], b["num"], store_key=store_key)
             highlights = generate_story_highlights(title_display, author, b["series"], primary_genre, b["lang"], b["num"])
-            preservation = generate_preservation_note(author, title_display)
+            preservation = generate_preservation_note(author, title_display, lang=b["lang"])
             meta_desc = generate_unique_meta_description(title_display, author, b["series"], b["num"], primary_genre, b["lang"])
 
             read_time = "4 – 8 hours" if ("omnibus" in title_display.lower() or "box set" in title_display.lower()) else "1 – 4 hours"
@@ -951,9 +951,50 @@ class PulpDataEngine:
         print(f"Data Engine loaded: {len(self.books)} books, {len(self.authors)} authors, {len(self.genres)} genres, {len(self.themes)} themes, {len(self.collections)} collections, {len(self.series)} series. Total landing pages: {len(self.books) + len(self.authors) + len(self.genres) + len(self.themes) + len(self.collections) + len(self.series) + 7}")
 
     def generate_series_description(self, series_name, author, genre, count, languages):
-        """Generate high-engagement overview synopsis for a book series."""
+        """Generate high-engagement overview synopsis for a book series (Afrikaans for Afrikaans-only series)."""
         lang_str = ", ".join(languages)
         name_lower = series_name.lower()
+        is_af = len(languages) == 1 and "afrikaans" in languages[0].lower()
+
+        if is_af:
+            if "sahara" in name_lower:
+                return (
+                    f"Die legendariese **{series_name}** deur {author} is een van die bekendste militêre avontuur- en woestynoorlewingsagas in klassieke Afrikaanse pulpfiksie. "
+                    f"Oor {count} spanningsvolle Afrikaanse boeke volg die reeks die Franse Vreemdelegioen, vreeslose legioensoldate en gevaarlike verkenningstogte deur die meedoënlose Sahara-woestyn. "
+                    f"Ervaar die volledige reeks in chronologiese leesvolgorde."
+                )
+            elif "swart luiperd" in name_lower:
+                return (
+                    f"Die ikoniese **{series_name}** deur {author} is Suid-Afrika se voorste oerwoud-avontuurreeks. "
+                    f"Met {count} aksiebelaaide Afrikaanse romans volg die saga Leon Marais (Die Swart Luiperd) deur onverkende Afrika-wildernis, "
+                    f"verlore stede, gewaagde gemaskerde reddingspogings en antieke geheime."
+                )
+            elif "buiter" in name_lower:
+                return (
+                    f"Die geliefde **{series_name}** deur {author} vertel die gewaagde wedervaringe van 'n gemaskerde Kaapse vryheidsheld wat teen korrupte magte veg. "
+                    f"Oor {count} meesleurende Afrikaanse avontuurverhale wag vinnige perde-jaagtogte, swaardgevegte, maanlig-ontsnappings en hoë-tempo intrige."
+                )
+            elif "seerower" in name_lower or "maagd van die see" in name_lower:
+                return (
+                    f"Die meesleurende **{series_name}** deur {author} is 'n epiese see- en seerowersaga vol kanongevegte, swaardduelle en maritieme intrige. "
+                    f"Ontdek {count} klassieke Afrikaanse see-avonture met seerowerskepe, verborge skatte-eilande en dapper kapteins."
+                )
+            elif "polisie" in name_lower or "speurder" in name_lower or "schoonraad" in name_lower or "tamar" in name_lower:
+                return (
+                    f"Die aangrypende **{series_name}** deur {author} is 'n klassieke 1950's Afrikaanse speur- en misdaadreeks. "
+                    f"Met {count} spanningsvolle speurverhale volg elke boek onverskrokke ondersoekers wat onderwêreld-sindikate, diamantsmokkelary en dodelike sameswerings oopvlek."
+                )
+            elif "oerwoudvalk" in name_lower or "woeste laeveld" in name_lower:
+                return (
+                    f"Die opwindende **{series_name}** deur {author} vang die gevaar, romanse en ongetemde skoonheid van die Suid-Afrikaanse Laeveld en bosveld-grensverhale vas. "
+                    f"Oor {count} boeiende Afrikaanse titels trotseer geharde ruiters en jagters skurke, verafgeleë buiteposte en die uitdagings van die wildernis."
+                )
+            else:
+                return (
+                    f"Die klassieke **{series_name}** deur {author} bied {count} ou-skool Afrikaanse pulpfiksie-romans. "
+                    f"Ontdek onvergeetlike karakters, vinnige aksie en tydlose storievertelling, nou beskikbaar as digitale e-boeke."
+                )
+
         if "sahara" in name_lower or "aventure sahara" in name_lower or "abenteuer" in name_lower:
             return (
                 f"The legendary **{series_name}** by {author} is one of the most famous military adventure and desert survival sagas in classic pulp fiction. "

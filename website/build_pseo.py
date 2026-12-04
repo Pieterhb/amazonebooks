@@ -50,6 +50,23 @@ def get_iso_language(lang_name):
     }
     return mapping.get(l, "en")
 
+GENRE_AF = {
+    "Desert Adventure & Foreign Legion": "Woestynavontuur & Vreemdelegioen",
+    "Pirate & High Seas Swashbuckler": "Seerower & See-avontuur",
+    "Masked Rogue & Highwayman": "Gemaskerde Skurk & Struikrower",
+    "Hardboiled Detective & Noir Crime": "Speurder & Misdaad",
+    "Jungle Adventure & Lost Worlds": "Oerwoudavontuur & Verlore Wêrelde",
+    "Safari & Bushveld Adventure": "Safari & Bosveldavontuur",
+    "Western & Romance Pulp Anthologies": "Wilde Weste & Kortverhale",
+    "Vintage Pulp Thriller & Suspense": "Ou-Skool Riller & Spanning",
+}
+
+def localize_genre(genre_name, ui_lang="en"):
+    """Return Afrikaans genre label when ui_lang == 'af', else original English."""
+    if ui_lang == "af":
+        return GENRE_AF.get(genre_name, genre_name)
+    return genre_name
+
 def render_sidebar(engine, active_target="home"):
     """Render consistent sidebar navigation."""
     home_link = f'<li class="nav-item-home"><a href="/" class="home-nav-link {"active" if active_target == "home" else ""}">🏠 Home</a></li>'
@@ -178,10 +195,19 @@ def render_footer(engine):
     </footer>
     """
 
-def render_book_card(book):
+def render_book_card(book, ui_lang="en"):
     """Render a single high-converting book card."""
     lang_badge = f'<span class="store-badge badge-{slugify(book["lang"])}">{book["lang"]}</span>'
     num_badge = f'<span class="book-number">{book["series_number"]}</span>' if book.get("series_number") and str(book["series_number"]) != "999" else ""
+
+    if ui_lang == "af":
+        by_label = "Deur"
+        btn_label = book["card_btn_label"].replace("Buy on ", "Koop op ")
+        details_label = "Besonderhede"
+    else:
+        by_label = "By"
+        btn_label = book["card_btn_label"]
+        details_label = "Details &amp; Synopsis"
 
     return f"""
     <article class="book-card" data-series="{escape_html(book['series'])}">
@@ -194,13 +220,13 @@ def render_book_card(book):
       </div>
       <div class="book-content">
         <h3><a href="/books/{book['slug']}/">{escape_html(book['title'])}</a></h3>
-        <p class="author">By <a href="/authors/{book['author_slug']}/">{escape_html(book['author'])}</a></p>
+        <p class="author">{by_label} <a href="/authors/{book['author_slug']}/">{escape_html(book['author'])}</a></p>
         <div class="book-card-actions">
-          <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn-amazon" aria-label="{escape_html(book['card_btn_label'])} - {escape_html(book['title'])}" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
+          <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn-amazon" aria-label="{escape_html(btn_label)} - {escape_html(book['title'])}" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-            {escape_html(book['card_btn_label'])}
+            {escape_html(btn_label)}
           </a>
-          <a href="/books/{book['slug']}/" class="btn-secondary">Details &amp; Synopsis</a>
+          <a href="/books/{book['slug']}/" class="btn-secondary">{details_label}</a>
         </div>
       </div>
     </article>
@@ -388,16 +414,25 @@ class PSEOBuilder:
                 "priority": "0.9"
             })
 
-            # Meta tags & duplicate-title disambiguation (page UI/copy is English, so <html lang="en">)
+            # Meta tags & duplicate-title disambiguation
+            is_af_book = "afrikaans" in (book.get("lang", "")).lower()
+            book_lang = "af" if is_af_book else "en"
             is_dup_edition = title_author_counts.get((book["title"].strip().lower(), book["author"].strip().lower()), 0) > 1
             edition_tag = f" ({book['lang']} Edition)" if is_dup_edition else ""
-            if book.get("store_key") == "kobo":
-                title = format_seo_title(f"{book['title']}{edition_tag} by {book['author']}", " | Kobo Pulp Ebook", " | Kobo Ebook")
+            if is_af_book:
+                if book.get("store_key") == "kobo":
+                    title = format_seo_title(f"{book['title']} deur {book['author']}", " | Kobo E-boek", " | Kobo")
+                else:
+                    title = format_seo_title(f"{book['title']} deur {book['author']}", " | Afrikaanse E-boek", " | Softcover")
+                meta_desc = book.get("meta_description") or f"Lees {book['title']} deur {book['author']}. Klassieke Afrikaanse e-boek. Onmiddellike aflaai."
             else:
-                title = format_seo_title(f"{book['title']}{edition_tag} by {book['author']}", " | Vintage Pulp Ebook", " | Softcover")
-            meta_desc = book.get("meta_description") or f"Read {book['title']} by {book['author']}. Vintage {book['primary_genre']} pulp fiction ebook. Instant digital download."
-            if is_dup_edition and book["lang"].lower() not in meta_desc.lower():
-                meta_desc = f"{book['lang']} Edition: {meta_desc}"[:155]
+                if book.get("store_key") == "kobo":
+                    title = format_seo_title(f"{book['title']}{edition_tag} by {book['author']}", " | Kobo Pulp Ebook", " | Kobo Ebook")
+                else:
+                    title = format_seo_title(f"{book['title']}{edition_tag} by {book['author']}", " | Vintage Pulp Ebook", " | Softcover")
+                meta_desc = book.get("meta_description") or f"Read {book['title']} by {book['author']}. Vintage {book['primary_genre']} pulp fiction ebook. Instant digital download."
+                if is_dup_edition and book["lang"].lower() not in meta_desc.lower():
+                    meta_desc = f"{book['lang']} Edition: {meta_desc}"[:155]
             
             # Related books: More from author
             author_books = [b for b in self.engine.books if b['author'] == book['author'] and b['id'] != book['id']][:4]
@@ -406,19 +441,22 @@ class PSEOBuilder:
             if len(genre_books) < 4:
                 genre_books = [b for b in self.engine.books if b['id'] != book['id'] and b['id'] not in [ab['id'] for ab in author_books]][:4]
 
+            home_lbl = "Tuis" if is_af_book else "Home"
+            genre_disp = localize_genre(book['primary_genre'], book_lang)
+
             # Breadcrumbs
             breadcrumbs_html = f"""
             <nav class="breadcrumbs" aria-label="Breadcrumbs">
-              <a href="/">Home</a>
+              <a href="/">{home_lbl}</a>
               <span class="separator">›</span>
-              <a href="/genres/{book['primary_genre_slug']}/">{book['primary_genre']}</a>
+              <a href="/genres/{book['primary_genre_slug']}/">{escape_html(genre_disp)}</a>
               <span class="separator">›</span>
               <span class="current">{escape_html(book['title'])}</span>
             </nav>
             """
 
             # Tag pills
-            tag_pills = [f'<a href="/genres/{book["primary_genre_slug"]}/" class="tag-pill tag-pill-genre">🏷️ {book["primary_genre"]}</a>']
+            tag_pills = [f'<a href="/genres/{book["primary_genre_slug"]}/" class="tag-pill tag-pill-genre">🏷️ {escape_html(genre_disp)}</a>']
             for th in book["themes"][:4]:
                 tag_pills.append(f'<a href="/themes/{slugify(th)}/" class="tag-pill">🎯 {th}</a>')
 
@@ -426,6 +464,7 @@ class PSEOBuilder:
             synopsis_html = "".join(f'<p style="margin-bottom:1rem; line-height:1.75; color:var(--text-main);">{markdown_to_html(p)}</p>' for p in synopsis_paras)
 
             # Story Highlights cards
+            highlights_title = "⚡ Storie-hoogtepunte &amp; Sleuteltemas" if is_af_book else "⚡ Story Highlights &amp; Key Themes"
             highlights_html = ""
             if book.get("story_highlights"):
                 hl_cards = []
@@ -441,7 +480,7 @@ class PSEOBuilder:
                     """)
                 highlights_html = f"""
                 <div style="margin-top:1.75rem; margin-bottom:1.5rem;">
-                  <h3 style="font-size:1.1rem; color:var(--accent-yellow); margin-bottom:0.75rem;">⚡ Story Highlights &amp; Key Themes</h3>
+                  <h3 style="font-size:1.1rem; color:var(--accent-yellow); margin-bottom:0.75rem;">{highlights_title}</h3>
                   <div class="story-highlights-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.85rem;">
                     {"".join(hl_cards)}
                   </div>
@@ -451,13 +490,17 @@ class PSEOBuilder:
             # Series Reading Order Navigation Bar
             series_nav_html = ""
             if book.get("series") and book["series"] != "Other" and (book.get("prev_book") or book.get("next_book")):
-                prev_link = f'<a href="/books/{book["prev_book"]["slug"]}/" class="btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem; text-decoration:none;">⬅️ Prev: {escape_html(book["prev_book"]["title"][:28])}</a>' if book.get("prev_book") else '<span></span>'
-                next_link = f'<a href="/books/{book["next_book"]["slug"]}/" class="btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem; text-decoration:none;">Next: {escape_html(book["next_book"]["title"][:28])} ➡️</a>' if book.get("next_book") else '<span></span>'
+                prev_lbl = "Vorige:" if is_af_book else "Prev:"
+                next_lbl = "Volgende:" if is_af_book else "Next:"
+                ro_lbl = "Leesvolgorde" if is_af_book else "Reading Order"
+                view_series_lbl = f"Volledige Reeks ({len(self.engine.series.get(book['series_slug'], {}).get('books', []))} Boeke)" if is_af_book else f"View Full Series ({len(self.engine.series.get(book['series_slug'], {}).get('books', []))} Books)"
+                prev_link = f'<a href="/books/{book["prev_book"]["slug"]}/" class="btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem; text-decoration:none;">⬅️ {prev_lbl} {escape_html(book["prev_book"]["title"][:28])}</a>' if book.get("prev_book") else '<span></span>'
+                next_link = f'<a href="/books/{book["next_book"]["slug"]}/" class="btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem; text-decoration:none;">{next_lbl} {escape_html(book["next_book"]["title"][:28])} ➡️</a>' if book.get("next_book") else '<span></span>'
                 series_nav_html = f"""
                 <div class="series-nav-card" style="margin:2.5rem 0 2rem; padding:1.25rem 1.5rem; background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:12px;">
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
-                    <span style="font-weight:700; color:var(--accent-yellow); font-size:1rem;">📖 {escape_html(book['series'])} Reading Order</span>
-                    <a href="/series/{book['series_slug']}/" style="font-weight:600; font-size:0.85rem; color:var(--text-muted); text-decoration:none;">View Full Series ({len(self.engine.series.get(book['series_slug'], {}).get('books', []))} Books) &rarr;</a>
+                    <span style="font-weight:700; color:var(--accent-yellow); font-size:1rem;">📖 {escape_html(book['series'])} {ro_lbl}</span>
+                    <a href="/series/{book['series_slug']}/" style="font-weight:600; font-size:0.85rem; color:var(--text-muted); text-decoration:none;">{view_series_lbl} &rarr;</a>
                   </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
                     {prev_link}
@@ -490,15 +533,15 @@ class PSEOBuilder:
               </div>
               <div class="book-detail-info">
                 <div class="tags-row" style="margin-top:0;">
-                  <span class="store-badge badge-{slugify(book['lang'])}" style="position:static; margin-right:0.5rem;">{book['lang']} Edition</span>
-                  {f'<span class="tag-pill" style="color:#fff; background:var(--accent-red); border-color:var(--accent-red);">Book #{book["series_number"]}</span>' if book.get("series_number") and str(book["series_number"]) != "999" else ""}
+                  <span class="store-badge badge-{slugify(book['lang'])}" style="position:static; margin-right:0.5rem;">{"Afrikaanse Uitgawe" if is_af_book else f"{book['lang']} Edition"}</span>
+                  {f'<span class="tag-pill" style="color:#fff; background:var(--accent-red); border-color:var(--accent-red);">{"Boek" if is_af_book else "Book"} #{book["series_number"]}</span>' if book.get("series_number") and str(book["series_number"]) != "999" else ""}
                 </div>
                 <h1>{escape_html(book['title'])}</h1>
                 <div class="book-detail-meta-bar">
-                  <span>Author: <a href="/authors/{book['author_slug']}/" class="author-link">{escape_html(book['author'])}</a></span>
-                  {f'<span>Series: <a href="/series/{book["series_slug"]}/" style="font-weight:700; color:var(--accent-yellow);">{escape_html(book["series"])}</a></span>' if book.get("series") and book["series"] != "Other" else ""}
-                  <span>Format: <strong>{book['format']}</strong></span>
-                  <span>⭐ <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="reviews-link">{book['reviews_label']} &rarr;</a></span>
+                  <span>{"Skrywer:" if is_af_book else "Author:"} <a href="/authors/{book['author_slug']}/" class="author-link">{escape_html(book['author'])}</a></span>
+                  {f'<span>{"Reeks:" if is_af_book else "Series:"} <a href="/series/{book["series_slug"]}/" style="font-weight:700; color:var(--accent-yellow);">{escape_html(book["series"])}</a></span>' if book.get("series") and book["series"] != "Other" else ""}
+                  <span>{"Formaat:" if is_af_book else "Format:"} <strong>{"Digitale E-boek" if is_af_book else book['format']}</strong></span>
+                  <span>⭐ <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="reviews-link">{book['reviews_label'].replace("Reviews on ", "Resensies op ") if is_af_book else book['reviews_label']} &rarr;</a></span>
                 </div>
 
                 <div class="tags-row">
@@ -506,7 +549,7 @@ class PSEOBuilder:
                 </div>
 
                 <div class="book-synopsis">
-                  <h2 style="font-size:1.3rem; margin-bottom:0.75rem; color:var(--text-main);">Book Synopsis &amp; Story Overview</h2>
+                  <h2 style="font-size:1.3rem; margin-bottom:0.75rem; color:var(--text-main);">{"Boeksinopsis &amp; Storie-oorsig" if is_af_book else "Book Synopsis &amp; Story Overview"}</h2>
                   {synopsis_html}
                 </div>
 
@@ -514,41 +557,41 @@ class PSEOBuilder:
 
                 <div class="book-specs-grid">
                   <div class="spec-item">
-                    <span class="spec-label">Language</span>
+                    <span class="spec-label">{"Taal" if is_af_book else "Language"}</span>
                     <span class="spec-val">{book['lang']}</span>
                   </div>
                   <div class="spec-item">
-                    <span class="spec-label">Read Time</span>
-                    <span class="spec-val">{book['read_time']}</span>
+                    <span class="spec-label">{"Leestyd" if is_af_book else "Read Time"}</span>
+                    <span class="spec-val">{book['read_time'].replace("hours", "uur") if is_af_book else book['read_time']}</span>
                   </div>
                   <div class="spec-item">
-                    <span class="spec-label">Original Era</span>
-                    <span class="spec-val">{book.get('publication_era', 'Vintage Mid-Century (1950s)')}</span>
+                    <span class="spec-label">{"Oorspronklike Era" if is_af_book else "Original Era"}</span>
+                    <span class="spec-val">{"Klassieke Era (1950's–1960's)" if is_af_book else book.get('publication_era', 'Vintage Mid-Century (1950s)')}</span>
                   </div>
                   <div class="spec-item">
-                    <span class="spec-label">Digital Edition</span>
-                    <span class="spec-val">{book.get('digital_edition_year', '2024')} Ebook</span>
+                    <span class="spec-label">{"Digitale Uitgawe" if is_af_book else "Digital Edition"}</span>
+                    <span class="spec-val">{book.get('digital_edition_year', '2024')} {"E-boek" if is_af_book else "Ebook"}</span>
                   </div>
                   <div class="spec-item">
-                    <span class="spec-label">Publisher</span>
+                    <span class="spec-label">{"Uitgewer" if is_af_book else "Publisher"}</span>
                     <span class="spec-val">Softcover Books</span>
                   </div>
                   <div class="spec-item">
-                    <span class="spec-label">Availability</span>
-                    <span class="spec-val" style="color:#00e676;">{book['delivery']}</span>
+                    <span class="spec-label">{"Beskikbaarheid" if is_af_book else "Availability"}</span>
+                    <span class="spec-val" style="color:#00e676;">{"Onmiddellike Aflaai" if is_af_book else book['delivery']}</span>
                   </div>
                   <div class="spec-item">
-                    <span class="spec-label">Price</span>
-                    <span class="spec-val" style="color:var(--accent-yellow);"><a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" style="color:var(--accent-yellow); text-decoration:none;">Check on {book['store_name']} &rarr;</a></span>
+                    <span class="spec-label">{"Prys" if is_af_book else "Price"}</span>
+                    <span class="spec-val" style="color:var(--accent-yellow);"><a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" style="color:var(--accent-yellow); text-decoration:none;">{f"Kyk op {book['store_name']}" if is_af_book else f"Check on {book['store_name']}"} &rarr;</a></span>
                   </div>
                 </div>
 
                 <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
                   <a href="{book['amazon_url']}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="btn-amazon btn-amazon-lg" data-title="{escape_html(book['title'])}" data-author="{escape_html(book['author'])}" data-genre="{escape_html(book['primary_genre'])}" data-amazon-url="{book['amazon_url']}">
                     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-                    {book['detail_btn_label']}
+                    {book['detail_btn_label'].replace("Buy on ", "Koop op ") if is_af_book else book['detail_btn_label']}
                   </a>
-                  <span style="font-size:0.85rem; color:var(--text-dim);">Read instantly on {book['devices']}.</span>
+                  <span style="font-size:0.85rem; color:var(--text-dim);">{f"Lees onmiddellik op e-leser, tablet, foon of rekenaar." if is_af_book else f"Read instantly on {book['devices']}."}</span>
                 </div>
               </div>
             </section>
@@ -560,11 +603,11 @@ class PSEOBuilder:
             {f'''
             <section style="margin-bottom:3.5rem;">
               <div class="section-header-row">
-                <h2>More Vintage Pulp by {escape_html(book['author'])}</h2>
-                <a href="/authors/{book['author_slug']}/" style="font-weight:700; font-size:0.9rem;">View All ({len(self.engine.authors[book['author_slug']]['books'])}) &rarr;</a>
+                <h2>{"Nog Boeke deur" if is_af_book else "More Vintage Pulp by"} {escape_html(book['author'])}</h2>
+                <a href="/authors/{book['author_slug']}/" style="font-weight:700; font-size:0.9rem;">{"Kyk na Alles" if is_af_book else "View All"} ({len(self.engine.authors[book['author_slug']]['books'])}) &rarr;</a>
               </div>
               <div class="product-grid">
-                {"".join([render_book_card(ab) for ab in author_books])}
+                {"".join([render_book_card(ab, ui_lang=book_lang) for ab in author_books])}
               </div>
             </section>
             ''' if author_books else ''}
@@ -572,11 +615,11 @@ class PSEOBuilder:
             <!-- Similar Genre Ebooks -->
             <section style="margin-bottom:3.5rem;">
               <div class="section-header-row">
-                <h2>Similar {escape_html(book['primary_genre'])} Ebooks</h2>
-                <a href="/genres/{book['primary_genre_slug']}/" style="font-weight:700; font-size:0.9rem;">Explore Genre ({self.engine.genres[book['primary_genre_slug']]['books_count']}) &rarr;</a>
+                <h2>{f"Soortgelyke {escape_html(genre_disp)} E-boeke" if is_af_book else f"Similar {escape_html(book['primary_genre'])} Ebooks"}</h2>
+                <a href="/genres/{book['primary_genre_slug']}/" style="font-weight:700; font-size:0.9rem;">{"Verken Genre" if is_af_book else "Explore Genre"} ({self.engine.genres[book['primary_genre_slug']]['books_count']}) &rarr;</a>
               </div>
               <div class="product-grid">
-                {"".join([render_book_card(gb) for gb in genre_books])}
+                {"".join([render_book_card(gb, ui_lang=book_lang) for gb in genre_books])}
               </div>
             </section>
             """
@@ -641,7 +684,7 @@ class PSEOBuilder:
                 active_target="books",
                 og_img=book["img"],
                 engine=self.engine,
-                lang="en"
+                lang=book_lang
             )
             self.write_page(f"books/{book['slug']}/index.html", html)
 
@@ -658,45 +701,60 @@ class PSEOBuilder:
             })
 
             series_lang = "af" if any("afrikaans" in l.lower() for l in series["languages"]) and not any("english" in l.lower() for l in series["languages"]) else "en"
-            title = format_seo_title(f"{series['name']} - Series Reading Order")
-            meta_desc = f"Discover all {series['books_count']} books in {series['name']}. Read story synopses, browse cover art, and buy digital editions in chronological order."
+            is_af_series = (series_lang == "af")
+            if is_af_series:
+                title = format_seo_title(f"{series['name']} - Reeks Leesvolgorde")
+                meta_desc = f"Ontdek al {series['books_count']} boeke in {series['name']}. Lees storiesinopsisse, bekyk voorblaaie en koop digitale uitgawes in leesvolgorde."
+                home_lbl, series_lbl = "Tuis", "Reekse"
+                badge_lbl = "📖 Volledige Boekreeks"
+                tagline_lbl = f"{series['books_count']} Opwindende Boeke in Chronologiese Leesvolgorde"
+                langs_lbl = "Tale:"
+                grid_heading = f"Al {series['books_count']} Boeke in {escape_html(series['name'])} (Leesvolgorde)"
+            else:
+                title = format_seo_title(f"{series['name']} - Series Reading Order")
+                meta_desc = f"Discover all {series['books_count']} books in {series['name']}. Read story synopses, browse cover art, and buy digital editions in chronological order."
+                home_lbl, series_lbl = "Home", "Series"
+                badge_lbl = "📖 Complete Book Series"
+                tagline_lbl = f"{series['books_count']} Thrilling Books in Chronological Reading Order"
+                langs_lbl = "Languages:"
+                grid_heading = f"All {series['books_count']} Books in {escape_html(series['name'])} (Reading Order)"
 
             breadcrumbs_html = f"""
             <nav class="breadcrumbs" aria-label="Breadcrumbs">
-              <a href="/">Home</a>
+              <a href="/">{home_lbl}</a>
               <span class="separator">›</span>
-              <a href="/series/">Series</a>
+              <a href="/series/">{series_lbl}</a>
               <span class="separator">›</span>
               <span class="current">{escape_html(series['name'])}</span>
             </nav>
             """
 
-            genre_pills = [f'<a href="/genres/{slugify(g)}/" class="tag-pill tag-pill-genre">🏷️ {g}</a>' for g in series["genres"]]
+            genre_pills = [f'<a href="/genres/{slugify(g)}/" class="tag-pill tag-pill-genre">🏷️ {escape_html(localize_genre(g, series_lang))}</a>' for g in series["genres"]]
             lang_pills = [f'<span class="store-badge badge-{slugify(l)}" style="position:static; margin-right:0.4rem;">{l}</span>' for l in series["languages"]]
 
             content_html = f"""
             {breadcrumbs_html}
             
             <section class="hub-hero">
-              <div class="hero-badge">📖 Complete Book Series</div>
+              <div class="hero-badge">{badge_lbl}</div>
               <h1>{escape_html(series['name'])}</h1>
-              <p class="hub-tagline">{series['books_count']} Thrilling Books in Chronological Reading Order</p>
+              <p class="hub-tagline">{tagline_lbl}</p>
               <div class="tags-row" style="margin-bottom:1rem;">
-                <span style="font-size:0.9rem; color:var(--text-dim); margin-right:0.5rem;">Languages:</span>
+                <span style="font-size:0.9rem; color:var(--text-dim); margin-right:0.5rem;">{langs_lbl}</span>
                 {"".join(lang_pills)}
               </div>
               <div class="tags-row" style="margin-bottom:1.5rem;">
                 {"".join(genre_pills)}
               </div>
-              <p class="hub-description">{escape_html(series['description'])}</p>
+              <p class="hub-description">{markdown_to_html(escape_html(series['description']))}</p>
             </section>
 
             <section style="margin-bottom:3rem;">
               <div class="section-header-row">
-                <h2>All {series['books_count']} Books in {escape_html(series['name'])} (Reading Order)</h2>
+                <h2>{grid_heading}</h2>
               </div>
               <div class="product-grid">
-                {"".join([render_book_card(b) for b in series['books']])}
+                {"".join([render_book_card(b, ui_lang=series_lang) for b in series['books']])}
               </div>
             </section>
             """
@@ -744,7 +802,7 @@ class PSEOBuilder:
                 active_target=f"series-{slug}",
                 og_img=series["sample_covers"][0] if series["sample_covers"] else DEFAULT_OG_IMAGE,
                 engine=self.engine,
-                lang="en",
+                lang=series_lang,
                 noindex=False
             )
             self.write_page(f"series/{slug}/index.html", html)
@@ -1039,7 +1097,7 @@ class PSEOBuilder:
               <div class="hero-badge">🎯 Niche Pulp Theme</div>
               <h1>{escape_html(theme['name'])} Pulp Fiction Ebooks</h1>
               <p class="hub-tagline">{escape_html(theme['tagline'])}</p>
-              <p class="hub-description">{escape_html(theme_guide_text)}</p>
+              <p class="hub-description">{markdown_to_html(escape_html(theme_guide_text))}</p>
             </section>
 
             <section style="margin-bottom:3rem;">
@@ -1207,9 +1265,9 @@ class PSEOBuilder:
             editorial_html = f"""
             <article style="margin:2rem 0 2.5rem; background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:1.5rem 2rem;">
               <h2 style="font-size:1.25rem; color:var(--accent-yellow); margin-bottom:1rem;">&#128214; Why Read This Collection?</h2>
-              <p style="line-height:1.75; margin-bottom:0.9rem; color:var(--text-main);">{editorial_para1}</p>
-              <p style="line-height:1.75; margin-bottom:0.9rem; color:var(--text-main);">{editorial_para2}</p>
-              <p style="line-height:1.75; color:var(--text-main);">{editorial_para3}</p>
+              <p style="line-height:1.75; margin-bottom:0.9rem; color:var(--text-main);">{markdown_to_html(escape_html(editorial_para1))}</p>
+              <p style="line-height:1.75; margin-bottom:0.9rem; color:var(--text-main);">{markdown_to_html(escape_html(editorial_para2))}</p>
+              <p style="line-height:1.75; color:var(--text-main);">{markdown_to_html(escape_html(editorial_para3))}</p>
             </article>
             """
 
@@ -1572,7 +1630,7 @@ class PSEOBuilder:
             series_cards.append(f"""
             <a href="/series/{slug}/" class="directory-card">
               <h3>📖 {escape_html(s['name'])}</h3>
-              <p>{escape_html(s['description'][:140])}...</p>
+              <p>{escape_html(strip_markdown(s['description'])[:140])}...</p>
               <div class="card-footer">
                 <span>{s['books_count']} Books in Series</span>
                 <span>View Reading Order &rarr;</span>
@@ -1662,7 +1720,7 @@ class PSEOBuilder:
             {"".join([f'''
             <a href="/series/{s["slug"]}/" class="directory-card">
               <h3>📖 {escape_html(s["name"])}</h3>
-              <p>{escape_html(s["description"][:130])}...</p>
+              <p>{escape_html(strip_markdown(s["description"])[:130])}...</p>
               <div class="card-footer">
                 <span>{s["books_count"]} Books in Series</span>
                 <span>View Reading Order &rarr;</span>
