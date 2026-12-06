@@ -251,7 +251,6 @@ def render_base_html(title, meta_desc, canonical_url, json_ld, content_html, act
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#7A1713" />
   <title>{escape_html(clean_title)}</title>
   <meta name="description" content="{escape_html(clean_meta_desc)}" />
   <meta name="robots" content="{robots_directive}" />
