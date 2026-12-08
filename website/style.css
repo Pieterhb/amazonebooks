@@ -1047,6 +1047,54 @@ a:hover {
   color: var(--accent-yellow);
 }
 
+/* Centered Social Icons Strip (above bottom divider line) */
+.footer-social-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 1.25rem;
+}
+
+.footer-social-label {
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+}
+
+.footer-social-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(232, 160, 32, 0.06);
+  border: 1px solid rgba(232, 160, 32, 0.22);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.footer-social-link svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-2px);
+  background: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+  color: var(--bg-color);
+  box-shadow: var(--shadow-gold);
+}
+
 .footer-bottom {
   text-align: center;
   padding-top: 1.5rem;
